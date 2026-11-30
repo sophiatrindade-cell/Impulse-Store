@@ -1,0 +1,472 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=Inter:wght@400;500;600;700&display=swap');
+
+/* =====================================
+   CORES PADRÃO
+===================================== */
+
+:root {
+    --laranja: #FF5A00;
+    --preto: #080808;
+    --cinza: #202020;
+    --branco: #FFFFFF;
+}
+
+/* =====================================
+   CONFIGURAÇÕES GERAIS
+===================================== */
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background-color: var(--preto);
+    color: var(--branco);
+    font-family: 'Inter', Arial, sans-serif;
+
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+button {
+    cursor: pointer;
+}
+
+img {
+    display: block;
+    max-width: 100%;
+}
+
+/* =====================================
+   CABEÇALHO
+===================================== */
+
+.cabecalho {
+    background-color: var(--cinza);
+    width: 100%;
+    position: relative;
+    z-index: 10;
+}
+
+.cabecalho-conteudo {
+    width: 92%;
+    max-width: 1400px;
+    margin: auto;
+    height: 85px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 30px;
+}
+
+.logo-menu {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    flex-shrink: 0;
+}
+
+.logo img {
+    width: 75px;
+    height: auto;
+}
+
+.menu-button {
+    background: transparent;
+    border: none;
+    color: var(--laranja);
+
+    display: flex;
+    align-items: center;
+}
+
+.menu-button svg {
+    width: 26px;
+    height: 26px;
+}
+
+/* =====================================
+   PESQUISA
+===================================== */
+
+.pesquisa {
+    background-color: #25252D;
+    border-radius: 30px;
+
+    height: 38px;
+    width: 100%;
+    max-width: 550px;
+
+    display: flex;
+    align-items: center;
+    padding: 0 14px;
+}
+
+.pesquisa button {
+    background: transparent;
+    border: none;
+    color: #FFFFFF;
+    display: flex;
+}
+
+.pesquisa svg {
+    width: 20px;
+    height: 20px;
+}
+
+.pesquisa input {
+    border: none;
+    background: transparent;
+    outline: none;
+
+    width: 100%;
+    min-width: 0;
+    padding-left: 10px;
+
+    color: white;
+    font-family: 'Inter', sans-serif;
+    font-size: 14px;
+}
+
+.pesquisa input::placeholder {
+    color: #A9A9B0;
+}
+
+/* =====================================
+   ÍCONES
+===================================== */
+
+.icones {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    flex-shrink: 0;
+}
+
+.icones a {
+    color: var(--laranja);
+    display: flex;
+    transition: 0.3s;
+}
+
+.icones svg {
+    width: 23px;
+    height: 23px;
+    stroke-width: 2;
+}
+
+.icones a:hover {
+    color: white;
+    transform: translateY(-2px);
+}
+
+/* =====================================
+   MENU
+===================================== */
+
+.menu {
+    display: none;
+    background-color: #181818;
+    border-top: 1px solid #333333;
+
+    padding: 20px;
+    justify-content: center;
+    gap: 40px;
+}
+
+.menu.ativo {
+    display: flex;
+}
+
+.menu a {
+    font-size: 14px;
+    transition: 0.3s;
+}
+
+.menu a:hover {
+    color: var(--laranja);
+}
+
+/* =====================================
+   PÁGINA DE COMPRA FINALIZADA
+===================================== */
+
+.compra-final {
+    position: relative;
+    width: 100%;
+    flex: 1;
+
+    min-height: 440px;
+    overflow: hidden;
+
+    background-color: #000000;
+}
+
+/* FAIXAS CINZAS DIAGONAIS */
+
+.efeito-fundo {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+
+    background:
+        linear-gradient(
+            135deg,
+            transparent 11%,
+            rgba(255,255,255,0.02) 15%,
+            rgba(255,255,255,0.36) 20%,
+            rgba(255,255,255,0.06) 27%,
+            transparent 34%
+        ),
+
+        linear-gradient(
+            135deg,
+            transparent 31%,
+            rgba(255,255,255,0.03) 36%,
+            rgba(255,255,255,0.32) 42%,
+            rgba(255,255,255,0.05) 48%,
+            transparent 54%
+        ),
+
+        linear-gradient(
+            135deg,
+            transparent 72%,
+            rgba(255,255,255,0.04) 77%,
+            rgba(255,255,255,0.38) 83%,
+            rgba(255,255,255,0.04) 89%,
+            transparent 95%
+        );
+
+    filter: blur(12px);
+    transform: scale(1.05);
+}
+
+/* CONTEÚDO CENTRAL */
+
+.confirmacao {
+    position: relative;
+    z-index: 1;
+
+    width: 92%;
+    max-width: 1400px;
+    min-height: 440px;
+    height: 100%;
+
+    margin: auto;
+    padding: 70px 20px 55px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    gap: 80px;
+
+    text-align: center;
+}
+
+/* MENSAGEM */
+
+.mensagem h1 {
+    font-family: 'Inter', sans-serif;
+    font-size: clamp(28px, 3vw, 36px);
+    font-weight: 400;
+    margin-bottom: 2px;
+}
+
+.mensagem p {
+    font-size: clamp(14px, 1.6vw, 19px);
+    font-weight: 400;
+    line-height: 1.5;
+}
+
+/* BOTÃO VOLTAR */
+
+.botao-voltar {
+    width: 330px;
+    max-width: 100%;
+
+    padding: 10px 25px;
+    border-radius: 30px;
+
+    background-color: var(--laranja);
+    color: var(--branco);
+
+    font-size: 24px;
+    font-weight: 400;
+    text-align: center;
+
+    transition: 0.3s;
+}
+
+.botao-voltar:hover {
+    background-color: #E65000;
+    transform: scale(1.03);
+}
+
+/* =====================================
+   RODAPÉ
+===================================== */
+
+.rodape {
+    background-color: #000000;
+    border-top: 1px solid #777777;
+    padding: 18px 0;
+    position: relative;
+    z-index: 2;
+}
+
+.rodape-conteudo {
+    width: 92%;
+    max-width: 1400px;
+    margin: auto;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
+}
+
+.redes-sociais,
+.informacoes {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+}
+
+.redes-sociais a {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--laranja);
+    font-size: 11px;
+}
+
+.redes-sociais svg {
+    width: 18px;
+    height: 18px;
+}
+
+.icone-x {
+    font-size: 22px;
+}
+
+.informacoes a {
+    color: #CCCCCC;
+    font-size: 11px;
+}
+
+.rodape a:hover {
+    color: var(--laranja);
+}
+
+/* =====================================
+   TABLETS
+===================================== */
+
+@media (max-width: 900px) {
+
+    .cabecalho-conteudo {
+        gap: 15px;
+    }
+
+    .confirmacao {
+        min-height: 420px;
+    }
+
+    .redes-sociais,
+    .informacoes {
+        gap: 12px;
+    }
+}
+
+/* =====================================
+   CELULARES
+===================================== */
+
+@media (max-width: 600px) {
+
+    .cabecalho-conteudo {
+        width: 96%;
+        height: 65px;
+        gap: 8px;
+    }
+
+    .logo img {
+        width: 45px;
+    }
+
+    .logo-menu {
+        gap: 6px;
+    }
+
+    .menu-button svg {
+        width: 19px;
+    }
+
+    .pesquisa {
+        height: 28px;
+        padding: 0 7px;
+    }
+
+    .pesquisa input {
+        font-size: 10px;
+    }
+
+    .icones {
+        gap: 8px;
+    }
+
+    .icones svg {
+        width: 16px;
+        height: 16px;
+    }
+
+    .menu.ativo {
+        flex-direction: column;
+        align-items: center;
+        gap: 18px;
+    }
+
+    .compra-final {
+        min-height: 450px;
+    }
+
+    .confirmacao {
+        min-height: 450px;
+        padding: 85px 15px 60px;
+        gap: 70px;
+    }
+
+    .mensagem h1 {
+        font-size: 28px;
+    }
+
+    .mensagem p {
+        font-size: 14px;
+    }
+
+    .botao-voltar {
+        width: 260px;
+        font-size: 20px;
+    }
+
+    .rodape-conteudo {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .redes-sociais,
+    .informacoes {
+        gap: 15px;
+    }
+}

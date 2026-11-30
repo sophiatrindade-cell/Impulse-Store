@@ -1,0 +1,134 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Detalhes | Nike | Impulse Store</title>
+
+  <link rel="stylesheet" href="colecoes.css">
+  <link rel="stylesheet" href="produto.css">
+
+<link rel="stylesheet" href="../css/cards-padrao.css">
+
+
+  <script src="nike.js" defer></script>
+  <script src="produto.js" defer></script>
+</head>
+
+<body>
+  <div class="promo">
+    IMPULSE STORE — ENCONTRE SEU PRÓXIMO MOVIMENTO
+  </div>
+
+  <header class="header">
+    <a class="logo" href="../home/home.html">
+      IMPULSE<span>STORE.</span>
+    </a>
+
+    <nav class="nav">
+      <a href="nike.html">NIKE</a>
+      <a href="feminino.html">FEMININO</a>
+      <a href="masculino.html">MASCULINO</a>
+      <a href="infantil.html">INFANTIL</a>
+    </nav>
+
+    <a class="cart" href="../carrinho/carrinho.html">
+      CARRINHO <span id="cartCount">0</span>
+    </a>
+  </header>
+
+  <main class="container">
+    <div class="produto-breadcrumb">
+      <a href="../home/home.html">Início</a>
+      <span>/</span>
+      <a href="nike.html">Nike</a>
+      <span>/</span>
+      <span id="breadcrumbNome">Produto</span>
+    </div>
+
+    <section id="produtoNaoEncontrado" class="produto-erro" hidden>
+      <h1>PRODUTO NÃO ENCONTRADO</h1>
+      <p>Não foi possível localizar esse produto da Nike.</p>
+      <a href="nike.html">VOLTAR PARA NIKE ↗</a>
+    </section>
+
+    <section id="produtoDetalhes" class="produto-detalhes" hidden>
+      <div class="produto-galeria">
+        <div class="produto-imagem" id="produtoImagem"></div>
+        <p>NIKE / IMPULSE STORE</p>
+      </div>
+
+      <div class="produto-informacoes">
+        <span class="eyebrow" id="produtoDepartamento"></span>
+
+        <h1 id="produtoNome"></h1>
+
+        <p class="produto-categoria" id="produtoCategoria"></p>
+
+        <div class="produto-preco">
+          <strong id="produtoPreco"></strong>
+          <small>Preço demonstrativo</small>
+        </div>
+
+        <p class="produto-descricao" id="produtoDescricao"></p>
+
+        <div class="produto-seletor">
+          <div class="produto-seletor-topo">
+            <strong id="tituloTamanho">ESCOLHA O TAMANHO</strong>
+            <span id="tamanhoSelecionado">Não selecionado</span>
+          </div>
+
+          <div class="produto-tamanhos" id="produtoTamanhos"></div>
+        </div>
+
+        <div class="produto-seletor">
+          <strong>QUANTIDADE</strong>
+
+          <div class="produto-quantidade">
+            <button type="button" id="menos"
+              aria-label="Diminuir quantidade">−</button>
+
+            <span id="quantidade">1</span>
+
+            <button type="button" id="mais"
+              aria-label="Aumentar quantidade">+</button>
+          </div>
+        </div>
+
+        <button type="button" class="produto-adicionar"
+          id="adicionarCarrinho">
+          ADICIONAR AO CARRINHO ↗
+        </button>
+
+        <a class="produto-ver-carrinho"
+          href="../carrinho/carrinho.html">
+          VER MEU CARRINHO
+        </a>
+
+        <p id="mensagem" class="produto-mensagem"
+          role="status" aria-live="polite"></p>
+
+        <div class="produto-beneficios">
+          <p>✓ Seleção de tamanho e quantidade</p>
+          <p>✓ Carrinho integrado à Impulse Store</p>
+          <p>✓ Finalização de compra demonstrativa</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="secaoRelacionados" class="produto-relacionados" hidden>
+      <span class="eyebrow">CONTINUE EXPLORANDO</span>
+      <h2>OUTROS PRODUTOS <span>NIKE.</span></h2>
+
+      <div class="grid" id="relacionadosGrid"></div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <a href="nike.html">← VOLTAR PARA NIKE</a>
+    <p>© 2026 Impulse Store — Projeto demonstrativo.</p>
+  </footer>
+</body>
+</html>

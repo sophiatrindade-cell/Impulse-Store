@@ -1,0 +1,138 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Detalhes do Produto | Impulse Store</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="produto.css">
+  <script src="../produtos-catalogo/catalogo-dados.js" defer></script>
+  <script src="produto.js" defer></script>
+</head>
+<body>
+  <div class="announcement">
+    IMPULSE STORE — MOVIMENTO É ESTILO
+  </div>
+
+  <header class="site-header">
+    <a class="brand" href="../home/home.html">
+      IMPULSE<span>STORE.</span>
+    </a>
+
+    <nav aria-label="Menu principal">
+      <a href="../home/home.html">INÍCIO</a>
+      <a href="../produtos-catalogo/produtos.html">PRODUTOS</a>
+      <a href="../acompanhar-pedido/pedido.html">MEUS PEDIDOS</a>
+    </nav>
+
+    <a class="cart-link" href="../carrinho/carrinho.html">
+      CARRINHO <span id="contadorCarrinho">0</span> ↗
+    </a>
+  </header>
+
+  <main class="container">
+    <div class="breadcrumb">
+      <a href="../home/home.html">Início</a>
+      <span>/</span>
+      <a href="../produtos-catalogo/produtos.html">Produtos</a>
+      <span>/</span>
+      <span id="breadcrumbProduto">Detalhes</span>
+    </div>
+
+    <div id="produtoNaoEncontrado" class="nao-encontrado" hidden>
+      <h1>PRODUTO NÃO ENCONTRADO.</h1>
+      <p>Não conseguimos encontrar o produto solicitado.</p>
+      <a class="botao-principal" href="../produtos-catalogo/produtos.html">
+        VOLTAR AO CATÁLOGO ↗
+      </a>
+    </div>
+
+    <section id="detalhesProduto" class="produto-layout" hidden>
+      <div class="galeria">
+        <div class="imagem-principal" id="imagemPrincipal"></div>
+        <p class="legenda-imagem">IMAGEM DO PRODUTO</p>
+      </div>
+
+      <div class="informacoes-produto">
+        <span class="etiqueta" id="marcaProduto"></span>
+        <h1 id="nomeProduto"></h1>
+        <p class="categoria" id="categoriaProduto"></p>
+
+        <div class="preco-area">
+          <strong id="precoProduto"></strong>
+          <span>Preço demonstrativo</span>
+        </div>
+
+        <p class="descricao" id="descricaoProduto"></p>
+
+        <div class="seletor">
+          <div class="seletor-titulo">
+            <strong>SELECIONE O TAMANHO</strong>
+            <span id="tamanhoEscolhido">Nenhum selecionado</span>
+          </div>
+
+          <div id="listaTamanhos" class="tamanhos"></div>
+          <p class="observacao">
+            Numerações ilustrativas para este protótipo.
+          </p>
+        </div>
+
+        <div class="seletor">
+          <strong>QUANTIDADE</strong>
+          <div class="controle-quantidade">
+            <button id="diminuir" type="button"
+              aria-label="Diminuir quantidade">−</button>
+            <span id="quantidade">1</span>
+            <button id="aumentar" type="button"
+              aria-label="Aumentar quantidade">+</button>
+          </div>
+        </div>
+
+        <div class="acoes">
+          <button id="adicionarCarrinho" class="botao-principal"
+            type="button">
+            ADICIONAR AO CARRINHO ↗
+          </button>
+
+          <a href="../carrinho/carrinho.html"
+            class="botao-secundario">
+            VER MEU CARRINHO
+          </a>
+        </div>
+
+        <p id="mensagemProduto" class="mensagem"
+          role="status" aria-live="polite"></p>
+
+        <div class="beneficios">
+          <div><span>✓</span> Compra demonstrativa</div>
+          <div><span>✓</span> Carrinho com quantidade e tamanho</div>
+          <div><span>✓</span> Acompanhamento do pedido após finalizar</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="secaoRelacionados" class="relacionados" hidden>
+      <div class="titulo-secao">
+        <div>
+          <span class="etiqueta">CONTINUE EXPLORANDO</span>
+          <h2>VOCÊ TAMBÉM PODE <em>GOSTAR.</em></h2>
+        </div>
+        <a href="../produtos-catalogo/produtos.html">
+          VER TODOS ↗
+        </a>
+      </div>
+
+      <div class="grid-relacionados" id="produtosRelacionados"></div>
+    </section>
+  </main>
+
+  <footer>
+    © 2026 IMPULSE STORE — PROJETO DEMONSTRATIVO
+  </footer>
+</body>
+</html>

@@ -1,0 +1,223 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Meu Carrinho | Impulse Store</title>
+
+  <link rel="stylesheet" href="carrinho.css">
+  <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js" defer></script>
+  <script src="carrinho.js" defer></script>
+</head>
+<body>
+  <div class="barra-superior">
+    PERFORMANCE E ESTILO EM CADA PASSO
+  </div>
+
+  <header class="cabecalho">
+    <div class="cabecalho-conteudo">
+      <div class="logo-menu">
+        <button class="menu-button" id="menuButton" type="button"
+          aria-label="Abrir menu" aria-expanded="false"
+          aria-controls="menuLinks">
+          <i data-lucide="menu"></i>
+        </button>
+
+        <a href="../home/home.html" class="logo">
+          <img src="../imagens/logo.png.png" alt="Impulse Store">
+        </a>
+      </div>
+
+      <form class="pesquisa" id="formPesquisa" role="search">
+        <i data-lucide="search"></i>
+        <input type="search" id="campoPesquisa"
+          placeholder="O que você está procurando?"
+          aria-label="Buscar produtos">
+        <button type="submit">Buscar</button>
+      </form>
+
+      <nav class="icones" aria-label="Minha conta e carrinho">
+        <a href="../login/login.html" aria-label="Favoritos">
+          <i data-lucide="heart"></i>
+        </a>
+
+        <a href="../login/login.html" aria-label="Minha conta">
+          <i data-lucide="user-round"></i>
+        </a>
+
+        <a href="carrinho.html" class="icone-carrinho"
+          aria-label="Carrinho">
+          <i data-lucide="shopping-bag"></i>
+          <span id="contadorCarrinho" class="contador-carrinho">0</span>
+        </a>
+      </nav>
+    </div>
+
+    <nav class="menu" id="menuLinks" aria-label="Menu principal">
+      <a href="../home/home.html">Início</a>
+      <a href="../produtos-catalogo/produtos.html">Produtos & Catálogo</a>
+      <a href="../nike/nike.html">Nike</a>
+      <a href="../adidas/adidas.html">Adidas</a>
+      <a href="../puma/puma.html">Puma</a>
+      <a href="../alo/alo.html">Alo Yoga</a>
+      <a href="../acompanhar-pedido/pedido.html">Meus pedidos</a>
+      <a href="../login/login.html">Minha conta</a>
+      <a href="carrinho.html">Carrinho</a>
+      <a href="../favoritos/favoritos.html">♡ FAVORITOS</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <div class="breadcrumb">
+      <a href="../home/home.html">Início</a>
+      <i data-lucide="chevron-right"></i>
+      <span>Meu carrinho</span>
+    </div>
+
+    <section class="titulo-carrinho">
+      <div>
+        <span class="subtitulo">SUA SELEÇÃO</span>
+        <h1>MEU <span>CARRINHO.</span></h1>
+        <p>Confira seus produtos antes de finalizar a compra.</p>
+      </div>
+
+      <div class="etapas">
+        <span class="etapa ativa">01 Carrinho</span>
+        <span class="linha-etapa"></span>
+        <span class="etapa">02 Pagamento</span>
+        <span class="linha-etapa"></span>
+        <span class="etapa">03 Confirmação</span>
+      </div>
+    </section>
+
+    <div class="layout-carrinho">
+      <section class="area-produtos">
+        <div class="cabecalho-lista">
+          <h2>Seus produtos <span id="totalItens">(0)</span></h2>
+          <button id="limparCarrinho" class="limpar-carrinho"
+            type="button">
+            <i data-lucide="trash-2"></i>
+            Limpar carrinho
+          </button>
+        </div>
+
+        <div class="lista-produtos" id="listaProdutos">
+          <!-- Produtos inseridos pelo JavaScript -->
+        </div>
+      </section>
+
+      <aside class="resumo-pedido">
+        <div class="resumo-topo">
+          <span>RESUMO DA COMPRA</span>
+          <i data-lucide="receipt-text"></i>
+        </div>
+
+        <h2>Seu pedido</h2>
+
+        <div class="linha-resumo">
+          <span>Subtotal</span>
+          <strong id="subtotal">R$ 0,00</strong>
+        </div>
+
+        <div class="linha-resumo">
+          <span>Entrega</span>
+          <span class="frete-info">Grátis nesta simulação</span>
+        </div>
+
+        <div class="divisor"></div>
+
+        <div class="linha-total">
+          <div>
+            <span>Total dos produtos</span>
+            <small>Frete demonstrativo grátis</small>
+          </div>
+          <strong id="valorTotal">R$ 0,00</strong>
+        </div>
+
+        <div class="parcelamento">
+          <i data-lucide="credit-card"></i>
+          <p>
+            Valor equivalente a até
+            <strong>6x de <span id="parcela6">R$ 0,00</span></strong>
+            sem juros (simulação)
+          </p>
+        </div>
+
+        <button id="finalizarCompra" class="botao-finalizar"
+          type="button">
+          FINALIZAR COMPRA
+          <i data-lucide="arrow-right"></i>
+        </button>
+
+        <a href="../produtos-catalogo/produtos.html"
+          class="botao-continuar">
+          <i data-lucide="arrow-left"></i>
+          Continuar comprando
+        </a>
+
+        <div class="vantagens">
+          <div>
+            <i data-lucide="shield-check"></i>
+            <span>Ambiente de compra demonstrativo</span>
+          </div>
+          <div>
+            <i data-lucide="package-check"></i>
+            <span>Confira seus itens antes de finalizar</span>
+          </div>
+          <div>
+            <i data-lucide="credit-card"></i>
+            <span>Simulação de pagamento</span>
+          </div>
+        </div>
+      </aside>
+    </div>
+
+    <section class="faixa-beneficios">
+      <div>
+        <i data-lucide="zap"></i>
+        <span>PERFORMANCE</span>
+      </div>
+      <div>
+        <i data-lucide="shield-check"></i>
+        <span>QUALIDADE</span>
+      </div>
+      <div>
+        <i data-lucide="move-up-right"></i>
+        <span>ESTILO EM MOVIMENTO</span>
+      </div>
+    </section>
+  </main>
+
+  <footer class="rodape">
+    <div class="rodape-conteudo">
+      <div class="rodape-marca">
+        <strong>IMPULSE<span>STORE.</span></strong>
+        <p>Feita para quem nunca para.</p>
+      </div>
+
+      <div class="redes-sociais">
+        <a href="#" aria-label="TikTok">
+          <i data-lucide="music-2"></i>
+        </a>
+        <a href="#" aria-label="Instagram">
+          <i data-lucide="instagram"></i>
+        </a>
+        <a href="#" aria-label="X">𝕏</a>
+      </div>
+
+      <div class="informacoes">
+        <a href="#">Privacidade</a>
+        <a href="#">Termos de uso</a>
+      </div>
+    </div>
+
+    <div class="copyright">
+      © 2026 Impulse Store. Projeto demonstrativo.
+    </div>
+  </footer>
+
+  <div id="aviso" class="aviso" role="status"
+    aria-live="polite"></div>
+</body>
+</html>

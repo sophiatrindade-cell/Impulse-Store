@@ -1,0 +1,673 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Minha Conta | Impulse Store</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Barlow+Condensed:wght@600;700;800;900&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --laranja: #FF5A00;
+      --preto: #080808;
+      --painel: #191919;
+      --borda: #363636;
+      --branco: #FFFFFF;
+      --cinza: #AAAAAA;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background: var(--preto);
+      color: var(--branco);
+      font-family: Inter, Arial, sans-serif;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button, input {
+      font: inherit;
+    }
+
+    .promo {
+      padding: 11px 15px;
+      background: var(--laranja);
+      color: var(--preto);
+      text-align: center;
+      font-size: 11px;
+      font-weight: 900;
+      letter-spacing: 1.5px;
+    }
+
+    .header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      padding: 23px 5%;
+      border-bottom: 1px solid var(--borda);
+    }
+
+    .logo {
+      font-family: "Barlow Condensed", sans-serif;
+      font-size: 32px;
+      font-weight: 900;
+      letter-spacing: -1px;
+    }
+
+    .logo span {
+      color: var(--laranja);
+    }
+
+    .header nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 25px;
+    }
+
+    .header nav a {
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .header nav a:hover {
+      color: var(--laranja);
+    }
+
+    .container {
+      width: min(1200px, 90%);
+      margin: 0 auto;
+    }
+
+    .intro {
+      padding: 55px 0 35px;
+    }
+
+    .eyebrow {
+      color: var(--laranja);
+      font-size: 12px;
+      font-weight: 900;
+      letter-spacing: 2px;
+    }
+
+    h1, h2, h3 {
+      margin-top: 0;
+    }
+
+    h1, h2 {
+      font-family: "Barlow Condensed", sans-serif;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      margin: 12px 0;
+      font-size: clamp(46px, 7vw, 76px);
+      line-height: 1;
+    }
+
+    h1 span {
+      color: var(--laranja);
+    }
+
+    .intro p {
+      color: var(--cinza);
+      line-height: 1.7;
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: 270px minmax(0, 1fr);
+      gap: 25px;
+      padding-bottom: 70px;
+    }
+
+    .sidebar, .painel {
+      background: var(--painel);
+      border: 1px solid var(--borda);
+    }
+
+    .sidebar {
+      align-self: start;
+      padding: 25px 15px;
+    }
+
+    .usuario {
+      padding: 10px 12px 25px;
+      border-bottom: 1px solid var(--borda);
+      margin-bottom: 18px;
+    }
+
+    .avatar {
+      display: grid;
+      place-items: center;
+      width: 65px;
+      height: 65px;
+      margin-bottom: 15px;
+      background: var(--laranja);
+      color: var(--preto);
+      border-radius: 50%;
+      font-size: 27px;
+      font-weight: 900;
+    }
+
+    .usuario strong {
+      display: block;
+      overflow-wrap: anywhere;
+    }
+
+    .usuario small {
+      display: block;
+      margin-top: 7px;
+      color: var(--cinza);
+      overflow-wrap: anywhere;
+    }
+
+    .menu-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      width: 100%;
+      padding: 15px;
+      background: transparent;
+      color: #DDDDDD;
+      border: none;
+      text-align: left;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .menu-item:hover,
+    .menu-item.ativo {
+      background: #292929;
+      color: var(--laranja);
+    }
+
+    .menu-item.ativo {
+      border-left: 3px solid var(--laranja);
+    }
+
+    .sair {
+      margin-top: 15px;
+      color: #FF8989;
+    }
+
+    .conteudo {
+      min-width: 0;
+    }
+
+    .painel {
+      padding: 30px;
+      margin-bottom: 22px;
+    }
+
+    .painel h2 {
+      margin-bottom: 12px;
+      font-size: 33px;
+    }
+
+    .painel p {
+      color: var(--cinza);
+      line-height: 1.7;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 15px;
+      margin-top: 25px;
+    }
+
+    .card {
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+      min-width: 0;
+      padding: 22px;
+      background: #101010;
+      border: 1px solid var(--borda);
+    }
+
+    .card .icone {
+      color: var(--laranja);
+      font-size: 27px;
+    }
+
+    .card h3 {
+      margin: 0;
+      font-size: 15px;
+    }
+
+    .card p {
+      margin: 0;
+      font-size: 12px;
+    }
+
+    .botao {
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 48px;
+      padding: 12px 18px;
+      background: var(--laranja);
+      color: var(--preto);
+      border: 1px solid var(--laranja);
+      font-size: 12px;
+      font-weight: 900;
+      text-align: center;
+      cursor: pointer;
+    }
+
+    .botao:hover {
+      background: #FF8239;
+    }
+
+    .botao-secundario {
+      background: transparent;
+      color: var(--branco);
+      border-color: #666666;
+    }
+
+    .botao-secundario:hover {
+      background: #292929;
+    }
+
+    .card .botao {
+      margin-top: auto;
+    }
+
+    .formulario {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+      margin-top: 25px;
+    }
+
+    .campo {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .campo label {
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .campo input {
+      width: 100%;
+      min-height: 52px;
+      padding: 14px;
+      background: #080808;
+      color: white;
+      border: 1px solid #555555;
+      outline: none;
+    }
+
+    .campo input:focus {
+      border-color: var(--laranja);
+    }
+
+    .formulario .acoes {
+      grid-column: 1 / -1;
+    }
+
+    .mensagem {
+      min-height: 22px;
+      color: var(--laranja) !important;
+      font-size: 13px;
+    }
+
+    .oculto {
+      display: none !important;
+    }
+
+    .rodape {
+      padding: 30px 5%;
+      border-top: 1px solid var(--borda);
+      color: var(--cinza);
+      text-align: center;
+      font-size: 12px;
+    }
+
+    @media (max-width: 900px) {
+      .layout {
+        grid-template-columns: 1fr;
+      }
+
+      .cards {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 600px) {
+      .header {
+        flex-direction: column;
+      }
+
+      .header nav {
+        justify-content: center;
+        gap: 15px;
+      }
+
+      .cards, .formulario {
+        grid-template-columns: 1fr;
+      }
+
+      .painel {
+        padding: 20px;
+      }
+
+      .intro {
+        padding-top: 35px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="promo">
+    IMPULSE STORE — MOVIMENTO É ESTILO
+  </div>
+
+  <header class="header">
+    <a href="../home/home.html" class="logo">
+      IMPULSE<span>STORE.</span>
+    </a>
+
+    <nav aria-label="Navegação principal">
+      <a href="../home/home.html">INÍCIO</a>
+      <a href="../favoritos/favoritos.html">FAVORITOS</a>
+      <a href="../carrinho/carrinho.html">CARRINHO</a>
+      <a href="perfil.html" aria-current="page">MINHA CONTA</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section class="intro">
+      <span class="eyebrow">IMPULSE STORE / ÁREA DO CLIENTE</span>
+      <h1>MINHA <span>CONTA.</span></h1>
+      <p>Gerencie seus dados e acesse suas informações em um só lugar.</p>
+    </section>
+
+    <div class="layout">
+      <aside class="sidebar">
+        <div class="usuario">
+          <div class="avatar" id="avatar">U</div>
+          <strong id="nomeUsuario">Cliente Impulse</strong>
+          <small id="emailUsuario"></small>
+        </div>
+
+        <nav aria-label="Menu da conta">
+          <button class="menu-item ativo" type="button" data-aba="inicio">
+            ◈ &nbsp; Visão geral
+          </button>
+
+          <button class="menu-item" type="button" data-aba="perfil">
+            ♙ &nbsp; Meus dados
+          </button>
+
+          <button class="menu-item" type="button" data-aba="pedidos">
+            ▣ &nbsp; Meus pedidos
+          </button>
+
+          <a class="menu-item" href="../favoritos/favoritos.html">
+            ♡ &nbsp; Meus favoritos
+          </a>
+
+          <button class="menu-item sair" type="button" id="sairConta">
+            ↪ &nbsp; Sair da conta
+          </button>
+        </nav>
+      </aside>
+
+      <div class="conteudo">
+
+        <!-- VISÃO GERAL -->
+        <section class="painel" id="aba-inicio">
+          <span class="eyebrow">BEM-VINDO À IMPULSE</span>
+          <h2>OLÁ, <span id="saudacao">CLIENTE</span>!</h2>
+          <p>
+            Aqui você encontra os principais atalhos
+            para sua experiência na Impulse Store.
+          </p>
+
+          <div class="cards">
+            <article class="card">
+              <span class="icone">♙</span>
+              <h3>MEU PERFIL</h3>
+              <p>Visualize e edite suas informações.</p>
+              <button class="botao" type="button" data-abrir="perfil">
+                VER PERFIL ↗
+              </button>
+            </article>
+
+            <article class="card">
+              <span class="icone">▣</span>
+              <h3>MEUS PEDIDOS</h3>
+              <p>Consulte seu histórico de pedidos simulados.</p>
+              <button class="botao" type="button" data-abrir="pedidos">
+                VER PEDIDOS ↗
+              </button>
+            </article>
+
+            <article class="card">
+              <span class="icone">♡</span>
+              <h3>FAVORITOS</h3>
+              <p>Acesse os produtos que você salvou.</p>
+              <a class="botao" href="../favoritos/favoritos.html">
+                VER FAVORITOS ↗
+              </a>
+            </article>
+          </div>
+        </section>
+
+        <!-- MEUS DADOS -->
+        <section class="painel oculto" id="aba-perfil">
+          <span class="eyebrow">CONFIGURAÇÕES DA CONTA</span>
+          <h2>MEUS DADOS.</h2>
+          <p>Atualize as informações do seu perfil demonstrativo.</p>
+
+          <form id="formPerfil" class="formulario">
+            <div class="campo">
+              <label for="perfilNome">Nome completo</label>
+              <input type="text" id="perfilNome"
+                placeholder="Seu nome" autocomplete="name"
+                maxlength="100" required>
+            </div>
+
+            <div class="campo">
+              <label for="perfilEmail">E-mail</label>
+              <input type="email" id="perfilEmail"
+                autocomplete="email" readonly>
+            </div>
+
+            <div class="campo">
+              <label for="perfilTelefone">Telefone</label>
+              <input type="tel" id="perfilTelefone"
+                placeholder="(00) 00000-0000"
+                autocomplete="tel" maxlength="20">
+            </div>
+
+            <div class="acoes">
+              <button class="botao" type="submit">
+                SALVAR ALTERAÇÕES
+              </button>
+              <p class="mensagem" id="mensagemPerfil" role="status"></p>
+            </div>
+          </form>
+        </section>
+
+        <!-- MEUS PEDIDOS -->
+        <section class="painel oculto" id="aba-pedidos">
+          <span class="eyebrow">HISTÓRICO DE COMPRAS</span>
+          <h2>MEUS PEDIDOS.</h2>
+
+          <div id="listaPedidos">
+            <p>
+              Nenhum pedido demonstrativo encontrado.
+              Quando integrarmos o checkout com esta página,
+              suas compras simuladas aparecerão aqui.
+            </p>
+          </div>
+
+          <a href="../home/home.html" class="botao">
+            CONTINUAR COMPRANDO ↗
+          </a>
+        </section>
+
+      </div>
+    </div>
+  </main>
+
+  <footer class="rodape">
+    © 2026 Impulse Store — Projeto demonstrativo.
+  </footer>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      "use strict";
+
+      const CHAVE_SESSAO = "impulse_sessao_demo";
+      const CHAVE_PERFIL = "impulse_perfil_demo";
+
+      const lerJSON = (chave) => {
+        try {
+          return JSON.parse(localStorage.getItem(chave));
+        } catch {
+          return null;
+        }
+      };
+
+      let sessao;
+
+      try {
+        sessao = JSON.parse(
+          sessionStorage.getItem(CHAVE_SESSAO) || "null"
+        );
+      } catch {
+        sessao = null;
+      }
+
+      // Redirecionamento demonstrativo, não é
+      // proteção real de acesso ou autenticação.
+      if (!sessao || !sessao.email) {
+        window.location.replace("../login/login.html");
+        return;
+      }
+
+      const email = String(sessao.email);
+      const perfis = lerJSON(CHAVE_PERFIL) || {};
+      const perfilSalvo = perfis[email] || {};
+
+      const nomeCampo = document.getElementById("perfilNome");
+      const emailCampo = document.getElementById("perfilEmail");
+      const telefoneCampo = document.getElementById("perfilTelefone");
+
+      nomeCampo.value = perfilSalvo.nome || "";
+      emailCampo.value = email;
+      telefoneCampo.value = perfilSalvo.telefone || "";
+
+      function atualizarCabecalho() {
+        const nome = nomeCampo.value.trim() || "Cliente Impulse";
+        const primeiroNome = nome.split(/\s+/)[0];
+
+        document.getElementById("nomeUsuario").textContent = nome;
+        document.getElementById("emailUsuario").textContent = email;
+        document.getElementById("saudacao").textContent =
+          primeiroNome.toUpperCase();
+
+        document.getElementById("avatar").textContent =
+          primeiroNome.charAt(0).toUpperCase() || "U";
+      }
+
+      atualizarCabecalho();
+
+      // NAVEGAÇÃO ENTRE ABAS
+      const abas = ["inicio", "perfil", "pedidos"];
+
+      function abrirAba(nome) {
+        if (!abas.includes(nome)) return;
+
+        abas.forEach((aba) => {
+          document.getElementById("aba-" + aba)
+            .classList.toggle("oculto", aba !== nome);
+        });
+
+        document.querySelectorAll("[data-aba]").forEach((botao) => {
+          botao.classList.toggle(
+            "ativo",
+            botao.dataset.aba === nome
+          );
+        });
+      }
+
+      document.querySelectorAll("[data-aba]").forEach((botao) => {
+        botao.addEventListener("click", () => {
+          abrirAba(botao.dataset.aba);
+        });
+      });
+
+      document.querySelectorAll("[data-abrir]").forEach((botao) => {
+        botao.addEventListener("click", () => {
+          abrirAba(botao.dataset.abrir);
+        });
+      });
+
+      // SALVAR PERFIL DEMONSTRATIVO
+      document.getElementById("formPerfil")
+        .addEventListener("submit", (evento) => {
+          evento.preventDefault();
+
+          const nome = nomeCampo.value.trim();
+          const telefone = telefoneCampo.value.trim();
+          const mensagem =
+            document.getElementById("mensagemPerfil");
+
+          if (!nome) {
+            mensagem.textContent = "Digite seu nome.";
+            return;
+          }
+
+          const dados = lerJSON(CHAVE_PERFIL) || {};
+
+          dados[email] = {
+            nome,
+            telefone
+          };
+
+          try {
+            localStorage.setItem(
+              CHAVE_PERFIL,
+              JSON.stringify(dados)
+            );
+
+            atualizarCabecalho();
+            mensagem.textContent =
+              "Informações salvas com sucesso!";
+          } catch {
+            mensagem.textContent =
+              "Não foi possível salvar os dados.";
+          }
+        });
+
+      // SAIR DA CONTA
+      document.getElementById("sairConta")
+        .addEventListener("click", () => {
+          sessionStorage.removeItem(CHAVE_SESSAO);
+          window.location.href = "../login/login.html";
+        });
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,112 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Puma Feminino | Impulse Store</title>
+  <link rel="stylesheet" href="colecoes.css">
+  <script src="colecoes.js" defer></script>
+</head>
+<body data-departamento="Feminino">
+
+  <div class="promo">IMPULSE STORE — PERFORMANCE E ESTILO</div>
+
+  <header class="header">
+    <a class="logo" href="../home/home.html">
+      IMPULSE<span>STORE.</span>
+    </a>
+
+    <nav class="nav">
+      <a href="puma.html">PUMA</a>
+      <a class="active" href="feminino.html">FEMININO</a>
+      <a href="masculino.html">MASCULINO</a>
+      <a href="infantil.html">INFANTIL</a>
+    </nav>
+
+    <a class="cart" href="../favoritos/favoritos.html">
+      ♡ FAVORITOS
+    </a>
+
+    <a class="cart" href="../carrinho/carrinho.html">
+      CARRINHO <span id="cartCount">0</span>
+    </a>
+  </header>
+
+  <section class="hero">
+    <span class="eyebrow">PUMA / COLEÇÃO 01</span>
+    <h1>FEMININO<span>.</span></h1>
+    <p>
+      Estilo, conforto e movimento. Descubra tênis,
+      roupas e acessórios para acompanhar sua rotina.
+    </p>
+    <a href="#produtos">EXPLORAR COLEÇÃO ↗</a>
+  </section>
+
+  <main class="container" id="produtos">
+    <div class="section-top">
+      <div>
+        <span class="eyebrow">ENCONTRE SEU ESTILO</span>
+        <h2>PRODUTOS FEMININOS</h2>
+      </div>
+      <p id="count">0 produtos</p>
+    </div>
+
+    <div class="toolbar">
+      <div class="field">
+        <label for="search">BUSCAR PRODUTO</label>
+        <input id="search" type="search"
+               placeholder="Nome do produto...">
+      </div>
+
+      <div class="field">
+        <label for="category">CATEGORIA</label>
+        <select id="category">
+          <option value="Todos">Todas</option>
+          <option value="Calçados">Calçados</option>
+          <option value="Roupas">Roupas</option>
+          <option value="Acessórios">Acessórios</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="maxPrice">PREÇO MÁXIMO</label>
+        <select id="maxPrice">
+          <option value="">Todos</option>
+          <option value="150">Até R$ 150</option>
+          <option value="300">Até R$ 300</option>
+          <option value="500">Até R$ 500</option>
+          <option value="1000">Até R$ 1.000</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="sort">ORDENAR</label>
+        <select id="sort">
+          <option value="padrao">Destaques</option>
+          <option value="menor">Menor preço</option>
+          <option value="maior">Maior preço</option>
+          <option value="nome">Nome A–Z</option>
+        </select>
+      </div>
+
+      <button class="reset" id="reset" type="button">
+        LIMPAR
+      </button>
+    </div>
+
+    <div class="grid" id="grid"></div>
+
+    <p class="empty" id="empty">
+      Nenhum produto encontrado. Tente outros filtros.
+    </p>
+  </main>
+
+  <footer class="footer">
+    <a href="puma.html">← VOLTAR PARA PUMA</a>
+    <p>© 2026 Impulse Store — Projeto demonstrativo.</p>
+  </footer>
+
+  <div class="toast" id="toast" role="status"></div>
+</body>
+</html>

@@ -1,0 +1,166 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Compra Efetuada | Impulse Store</title>
+
+    <link rel="stylesheet" href="compra-final.css">
+
+    <!-- Biblioteca de ícones -->
+    <script
+        src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"
+        defer>
+    </script>
+
+    <script src="compra-final.js" defer></script>
+</head>
+
+<body>
+
+    <!-- CABEÇALHO -->
+    <header class="cabecalho">
+
+        <div class="cabecalho-conteudo">
+
+            <div class="logo-menu">
+
+                <a href="../home/home.html" class="logo">
+                    <img src="../imagens/logo.png.png"
+                         alt="Impulse Store">
+                </a>
+
+                <button
+                    class="menu-button"
+                    id="menuButton"
+                    aria-label="Abrir menu"
+                    aria-expanded="false"
+                    aria-controls="menuLinks">
+
+                    <i data-lucide="menu"></i>
+
+                </button>
+
+            </div>
+
+            <!-- PESQUISA -->
+            <form class="pesquisa" id="formPesquisa">
+
+                <button type="submit" aria-label="Pesquisar">
+                    <i data-lucide="search"></i>
+                </button>
+
+                <input
+                    type="search"
+                    id="campoPesquisa"
+                    placeholder="Buscar..."
+                    aria-label="Buscar produtos">
+
+            </form>
+
+            <!-- ÍCONES -->
+            <nav class="icones">
+
+                <a href="../carrinho/carrinho.html"
+                   title="Carrinho"
+                   aria-label="Carrinho">
+                    <i data-lucide="shopping-bag"></i>
+                </a>
+
+                <a href="../login/login.html"
+                   title="Favoritos"
+                   aria-label="Favoritos">
+                    <i data-lucide="heart"></i>
+                </a>
+
+                <a href="../login/login.html"
+                   title="Minha conta"
+                   aria-label="Minha conta">
+                    <i data-lucide="user-round"></i>
+                </a>
+
+            </nav>
+
+        </div>
+
+        <!-- MENU DE NAVEGAÇÃO -->
+        <nav class="menu" id="menuLinks">
+
+            <a href="../home/home.html">Início</a>
+            <a href="../produtos/produtos.html">Produtos</a>
+            <a href="../produtos/produtos.html?categoria=corrida">Corrida</a>
+            <a href="../produtos/produtos.html?categoria=roupas">Roupas</a>
+            <a href="../login/login.html">Minha conta</a>
+            <a href="../carrinho/carrinho.html">Carrinho</a>
+
+        </nav>
+
+    </header>
+
+
+    <!-- CONTEÚDO PRINCIPAL -->
+    <main class="compra-final">
+
+        <div class="efeito-fundo"></div>
+
+        <section class="confirmacao">
+
+            <div class="mensagem">
+
+                <h1>Compra efetuada!</h1>
+
+                <p>
+                    Veja seu email para mais informações
+                </p>
+
+            </div>
+
+            <a href="../home/home.html" class="botao-voltar">
+                Voltar
+            </a>
+
+        </section>
+
+    </main>
+
+
+    <!-- RODAPÉ -->
+    <footer class="rodape">
+
+        <div class="rodape-conteudo">
+
+            <div class="redes-sociais">
+
+                <a href="#" aria-label="TikTok">
+                    <i data-lucide="music-2"></i>
+                    <span>@impulse</span>
+                </a>
+
+                <a href="#" aria-label="Instagram">
+                    <i data-lucide="instagram"></i>
+                    <span>@impulse</span>
+                </a>
+
+                <a href="#" aria-label="X">
+                    <span class="icone-x">𝕏</span>
+                    <span>@impulse</span>
+                </a>
+
+            </div>
+
+            <div class="informacoes">
+
+                <a href="#">Política e privacidade</a>
+                <a href="#">Termos de uso</a>
+
+            </div>
+
+        </div>
+
+    </footer>
+
+</body>
+</html>

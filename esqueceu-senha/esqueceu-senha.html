@@ -1,0 +1,247 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Recuperar senha | Impulse Store</title>
+
+    <link rel="stylesheet" href="esqueceu-senha.css">
+    <script src="esqueceu-senha.js" defer></script>
+</head>
+
+<body>
+
+    <main class="pagina-recuperacao">
+
+        <!-- LOGO -->
+        <div class="area-logo">
+
+            <a href="../home/home.html">
+                <img
+                    src="../imagens/logo.png.png"
+                    alt="Impulse Store">
+            </a>
+
+            <h1>VOLTE PARA O JOGO.</h1>
+
+            <p>Recupere o acesso à sua conta.</p>
+
+        </div>
+
+
+        <!-- CARTÃO -->
+        <section class="cartao-recuperacao">
+
+            <!-- INDICADOR DE ETAPAS -->
+            <div class="indicador-etapas">
+
+                <span class="etapa ativa" id="indicador1">1</span>
+
+                <span class="linha"></span>
+
+                <span class="etapa" id="indicador2">2</span>
+
+                <span class="linha"></span>
+
+                <span class="etapa" id="indicador3">3</span>
+
+            </div>
+
+
+            <!-- ETAPA 1: E-MAIL -->
+            <div id="etapaEmail">
+
+                <div class="titulo">
+
+                    <h2>ESQUECEU SUA SENHA?</h2>
+
+                    <p>
+                        Insira seu e-mail para receber
+                        um código de recuperação.
+                    </p>
+
+                </div>
+
+                <form id="formEmail">
+
+                    <label for="email">E-mail</label>
+
+                    <input
+                        type="email"
+                        id="email"
+                        placeholder="Digite seu e-mail"
+                        autocomplete="email"
+                        required>
+
+                    <p class="mensagem" id="mensagemEmail"></p>
+
+                    <button type="submit" class="botao-principal">
+                        Enviar código
+                    </button>
+
+                </form>
+
+            </div>
+
+
+            <!-- ETAPA 2: VERIFICAR CÓDIGO -->
+            <div id="etapaCodigo" hidden>
+
+                <div class="titulo">
+
+                    <h2>VERIFICAR CÓDIGO</h2>
+
+                    <p>
+                        Digite o código de 6 números
+                        enviado para:
+                    </p>
+
+                    <strong id="emailDestino"></strong>
+
+                </div>
+
+                <!-- CÓDIGO DE DEMONSTRAÇÃO -->
+                <div class="codigo-demo">
+
+                    <span>Código de teste:</span>
+
+                    <strong id="codigoExibido"></strong>
+
+                    <small>
+                        Simulação escolar: nenhum e-mail real foi enviado.
+                    </small>
+
+                </div>
+
+                <form id="formCodigo">
+
+                    <label for="codigo">Código de verificação</label>
+
+                    <input
+                        type="text"
+                        id="codigo"
+                        placeholder="000000"
+                        maxlength="6"
+                        inputmode="numeric"
+                        autocomplete="one-time-code"
+                        required>
+
+                    <p class="mensagem" id="mensagemCodigo"></p>
+
+                    <button type="submit" class="botao-principal">
+                        Verificar código
+                    </button>
+
+                </form>
+
+                <button
+                    type="button"
+                    class="botao-link"
+                    id="reenviarCodigo">
+
+                    Gerar outro código
+
+                </button>
+
+                <button
+                    type="button"
+                    class="botao-link"
+                    id="alterarEmail">
+
+                    Alterar e-mail
+
+                </button>
+
+            </div>
+
+
+            <!-- ETAPA 3: NOVA SENHA -->
+            <div id="etapaSenha" hidden>
+
+                <div class="titulo">
+
+                    <h2>CRIAR NOVA SENHA</h2>
+
+                    <p>
+                        Código confirmado! Agora escolha
+                        sua nova senha.
+                    </p>
+
+                </div>
+
+                <form id="formSenha">
+
+                    <label for="novaSenha">Nova senha</label>
+
+                    <div class="campo-senha">
+
+                        <input
+                            type="password"
+                            id="novaSenha"
+                            placeholder="Mínimo de 6 caracteres"
+                            minlength="6"
+                            autocomplete="new-password"
+                            required>
+
+                        <button
+                            type="button"
+                            class="mostrar-senha"
+                            data-campo="novaSenha">
+
+                            Mostrar
+
+                        </button>
+
+                    </div>
+
+
+                    <label for="confirmarSenha">
+                        Confirme sua senha
+                    </label>
+
+                    <div class="campo-senha">
+
+                        <input
+                            type="password"
+                            id="confirmarSenha"
+                            placeholder="Digite novamente"
+                            minlength="6"
+                            autocomplete="new-password"
+                            required>
+
+                        <button
+                            type="button"
+                            class="mostrar-senha"
+                            data-campo="confirmarSenha">
+
+                            Mostrar
+
+                        </button>
+
+                    </div>
+
+                    <p class="mensagem" id="mensagemSenha"></p>
+
+                    <button type="submit" class="botao-principal">
+                        Confirmar nova senha
+                    </button>
+
+                </form>
+
+            </div>
+
+
+            <!-- VOLTAR -->
+            <a href="../login/login.html" class="voltar-login">
+                Voltar para o login
+            </a>
+
+        </section>
+
+    </main>
+
+</body>
+</html>

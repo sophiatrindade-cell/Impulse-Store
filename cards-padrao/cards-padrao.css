@@ -1,0 +1,454 @@
+
+/* ==========================================
+   IMPULSE STORE
+   PADRÃO OFICIAL DOS CARDS
+   NIKE / PUMA / ADIDAS / ALO YOGA
+========================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+
+:root {
+  --card-orange: #FF5A00;
+  --card-black: #080808;
+  --card-panel: #191919;
+  --card-border: #363636;
+  --card-white: #FFFFFF;
+}
+
+/* GRADE DOS PRODUTOS */
+
+.grid,
+#destaques,
+#relacionadosGrid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  align-items: stretch;
+  gap: 24px;
+}
+
+/* CARD COMPLETO */
+
+.product {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  height: 100%;
+  overflow: hidden;
+  background: var(--card-panel);
+  border: 1px solid var(--card-border);
+  border-radius: 0;
+  box-shadow: none;
+  transition: border-color .2s ease;
+}
+
+.product:hover {
+  border-color: var(--card-border);
+}
+
+/* ÁREA DA IMAGEM */
+
+.product .image {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  aspect-ratio: 1.13 / 1;
+  overflow: hidden;
+  background: #E8E8E8;
+  border: none;
+  border-radius: 0;
+}
+
+/* LINK DA IMAGEM */
+
+.product .image > a,
+.product .image > .product-image-link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+}
+
+/* FOTO */
+
+.product .image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  padding: 18px;
+  object-fit: contain;
+  object-position: center;
+  border-radius: 0;
+  transition: transform .2s ease;
+}
+
+.product:hover .image img {
+  transform: none;
+}
+
+/* NÃO EXIBIR ETIQUETAS PRETAS */
+
+.product .tag,
+.product .badge {
+  display: none !important;
+}
+
+/* FAVORITOS */
+
+.product .heart,
+.product .nike-favorito,
+.product .favorite,
+.product .favorite-btn,
+.product .adidas-colecao-favorito {
+  position: absolute;
+  top: 18px;
+  right: 18px;
+  z-index: 10;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 52px;
+  height: 52px;
+  padding: 0;
+
+  background: #FFFFFF;
+  color: #080808;
+
+  border: none;
+  border-radius: 50%;
+
+  box-shadow: 0 5px 16px rgba(0, 0, 0, .15);
+
+  font-family: Arial, sans-serif;
+  font-size: 29px;
+  font-weight: 400;
+  line-height: 1;
+
+  cursor: pointer;
+  transition: color .2s, transform .2s;
+}
+
+.product .heart:hover,
+.product .nike-favorito:hover,
+.product .favorite:hover,
+.product .favorite-btn:hover,
+.product .adidas-colecao-favorito:hover {
+  transform: scale(1.07);
+}
+
+.product .heart.on,
+.product .heart.active,
+.product .nike-favorito.ativo,
+.product .nike-favorito.on,
+.product .favorite.active,
+.product .favorite-btn.active,
+.product .favorite-btn.on,
+.product .adidas-colecao-favorito.ativo,
+.product .adidas-colecao-favorito.active {
+  color: var(--card-orange);
+}
+
+/* INFORMAÇÕES DO PRODUTO */
+
+.product .info {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 0;
+
+  min-width: 0;
+  padding: 22px;
+
+  background: var(--card-panel);
+  border: none;
+}
+
+/* MARCA / DEPARTAMENTO */
+
+.product .meta {
+  display: block;
+  margin: 0 0 13px;
+
+  color: var(--card-orange);
+
+  font-family: Inter, Arial, sans-serif;
+  font-size: 12px;
+  font-weight: 800;
+  line-height: 1.4;
+  letter-spacing: 0;
+  text-transform: uppercase;
+}
+
+/* NOME DO PRODUTO */
+
+.product .info h3 {
+  min-height: 52px;
+  margin: 0;
+
+  color: var(--card-white);
+
+  font-family: Inter, Arial, sans-serif;
+  font-size: 20px;
+  font-weight: 800;
+  line-height: 1.3;
+  letter-spacing: -.4px;
+  text-transform: none;
+}
+
+.product .info h3 a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* PREÇO */
+
+.product .price {
+  display: block;
+  margin: 14px 0 16px;
+
+  color: var(--card-white);
+
+  font-family: Inter, Arial, sans-serif;
+  font-size: 25px;
+  font-weight: 900;
+  line-height: 1.3;
+}
+
+/* TEXTO DO TAMANHO */
+
+.product .info label,
+.product .size-label {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+
+  margin: 0 0 12px;
+
+  color: #BBBBBB;
+  font-family: Inter, Arial, sans-serif;
+  font-size: 12px;
+}
+
+/* SELETOR DE TAMANHO */
+
+.product .size-select,
+.product .size,
+.product .adidas-colecao-tamanho {
+  display: block;
+  width: 100%;
+  min-height: 56px;
+
+  padding: 0 18px;
+
+  background: #080808;
+  color: #FFFFFF;
+
+  border: 1px solid #555555;
+  border-radius: 0;
+
+  font-family: Inter, Arial, sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+
+  outline: none;
+  cursor: pointer;
+}
+
+.product .size-select:focus,
+.product .size:focus,
+.product .adidas-colecao-tamanho:focus {
+  border-color: var(--card-orange);
+}
+
+/* ÁREA DOS BOTÕES */
+
+.product .buttons,
+.product .adidas-colecao-acoes {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: auto;
+}
+
+/* ESTILO BASE DOS BOTÕES */
+
+.product .buy,
+.product .add-cart,
+.product .details,
+.product .adidas-colecao-comprar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+
+  width: 100%;
+  min-height: 56px;
+  padding: 12px;
+
+  border-radius: 0;
+
+  font-family: Inter, Arial, sans-serif;
+  font-size: 12px;
+  font-weight: 900;
+  line-height: 1.4;
+  letter-spacing: 0;
+
+  text-align: center;
+  text-decoration: none;
+  text-transform: uppercase;
+
+  cursor: pointer;
+  transition: background .2s, border-color .2s;
+}
+
+/* ADICIONAR AO CARRINHO */
+
+.product .buy,
+.product .add-cart,
+.product .adidas-colecao-comprar {
+  background: var(--card-orange);
+  color: #080808;
+  border: 1px solid var(--card-orange);
+}
+
+.product .buy:hover,
+.product .add-cart:hover,
+.product .adidas-colecao-comprar:hover {
+  background: #FF8239;
+  border-color: #FF8239;
+}
+
+/* VER DETALHES */
+
+.product .details {
+  margin-top: 0;
+
+  background: transparent;
+  color: #FFFFFF;
+
+  border: 1px solid #555555;
+}
+
+.product .details:hover {
+  background: #292929;
+  color: #FFFFFF;
+  border-color: #888888;
+}
+
+/* CASO O BOTÃO ESTEJA DIRETO NA INFO */
+
+.product .info > .details {
+  margin-top: auto;
+}
+
+/* RESPONSIVIDADE */
+
+@media (max-width: 1200px) {
+  .grid,
+  #destaques,
+  #relacionadosGrid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+  }
+}
+
+@media (max-width: 850px) {
+  .grid,
+  #destaques,
+  #relacionadosGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+  }
+
+  .product .info {
+    padding: 15px;
+  }
+
+  .product .info h3 {
+    min-height: 48px;
+    font-size: 17px;
+  }
+
+  .product .price {
+    font-size: 21px;
+  }
+
+  .product .heart,
+  .product .nike-favorito,
+  .product .favorite,
+  .product .favorite-btn,
+  .product .adidas-colecao-favorito {
+    top: 10px;
+    right: 10px;
+    width: 40px;
+    height: 40px;
+    font-size: 24px;
+  }
+
+  .product .buy,
+  .product .add-cart,
+  .product .details,
+  .product .adidas-colecao-comprar {
+    min-height: 50px;
+    padding: 10px;
+    font-size: 10px;
+  }
+}
+
+@media (max-width: 550px) {
+  .grid,
+  #destaques,
+  #relacionadosGrid {
+    gap: 10px;
+  }
+
+  .product .image img {
+    padding: 10px;
+  }
+
+  .product .info {
+    padding: 12px;
+  }
+
+  .product .meta {
+    margin-bottom: 10px;
+    font-size: 10px;
+  }
+
+  .product .info h3 {
+    min-height: 45px;
+    font-size: 15px;
+  }
+
+  .product .price {
+    margin: 12px 0;
+    font-size: 17px;
+  }
+
+  .product .size-select,
+  .product .size,
+  .product .adidas-colecao-tamanho {
+    min-height: 44px;
+    padding: 0 8px;
+    font-size: 11px;
+  }
+
+  .product .buttons,
+  .product .adidas-colecao-acoes {
+    gap: 9px;
+  }
+
+  .product .buy,
+  .product .add-cart,
+  .product .details,
+  .product .adidas-colecao-comprar {
+    min-height: 45px;
+    padding: 8px 5px;
+    font-size: 9px;
+  }
+}

@@ -1,0 +1,156 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Adidas | Impulse Store</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="adidas.css">
+  <link rel="stylesheet" href="../cards-padrao/cards-padrao.css">
+  <link rel="stylesheet" href="padrao-adidas.css">
+
+  <script src="adidas.js" defer></script>
+  <script src="colecoes.js" defer></script>
+</head>
+<body>
+
+  <div class="promo">
+    IMPULSE STORE — MOVIMENTO É ESTILO
+  </div>
+
+  <header class="header">
+    <a href="../home/home.html" class="logo">
+      IMPULSE<span>STORE.</span>
+    </a>
+
+    <button type="button" class="menu-toggle" id="menuToggle"
+      aria-label="Abrir menu" aria-controls="menuNavegacao"
+      aria-expanded="false">☰</button>
+
+    <nav class="nav" id="menuNavegacao">
+      <a href="adidas.html" class="active">ADIDAS</a>
+      <a href="feminino.html">FEMININO</a>
+      <a href="masculino.html">MASCULINO</a>
+      <a href="infantil.html">INFANTIL</a>
+    </nav>
+
+    <div class="header-actions">
+      <a href="../favoritos/favoritos.html"
+        class="favorites-link" aria-label="Ver meus favoritos">
+        ♡ FAVORITOS
+      </a>
+
+      <a href="../carrinho/carrinho.html" class="cart"
+        aria-label="Ver meu carrinho">
+        CARRINHO <span id="cartCount">0</span>
+      </a>
+    </div>
+  </header>
+
+  <main>
+    <!-- BANNER PRINCIPAL -->
+    <section class="adidas-hero">
+      <div class="adidas-hero-content">
+        <span class="eyebrow">ADIDAS / IMPULSE STORE</span>
+
+        <h1>
+          IMPOSSIBLE<br>
+          <em>IS NOTHING.</em>
+        </h1>
+
+        <p>
+          Estilo, esporte e atitude em cada movimento.
+          Descubra a seleção Adidas da Impulse Store.
+        </p>
+
+        <a href="#colecoes" class="primary-link">
+          EXPLORAR COLEÇÕES ↗
+        </a>
+      </div>
+
+      <div class="adidas-hero-image">
+        <img src="../imagens/adidas-banner-principal.jpg"
+          alt="Banner principal da coleção Adidas">
+      </div>
+    </section>
+
+    <!-- COLEÇÕES -->
+    <section class="container main-section" id="colecoes">
+      <span class="eyebrow">ESCOLHA SEU ESTILO</span>
+
+      <h2 class="display-title">
+        EXPLORE A ADIDAS<span>.</span>
+      </h2>
+
+      <div class="department-grid">
+        <a href="feminino.html" class="department">
+          <img src="../imagens/adidas-banner-feminino.jpg"
+            alt="Explorar coleção Adidas feminina" loading="lazy">
+
+          <div class="department-label">
+            <span>COLEÇÃO 01</span>
+            <h3>FEMININO ↗</h3>
+          </div>
+        </a>
+
+        <a href="masculino.html" class="department">
+          <img src="../imagens/adidas-banner-masculino.jpg"
+            alt="Explorar coleção Adidas masculina" loading="lazy">
+
+          <div class="department-label">
+            <span>COLEÇÃO 02</span>
+            <h3>MASCULINO ↗</h3>
+          </div>
+        </a>
+
+        <a href="infantil.html" class="department">
+          <img src="../imagens/adidas-banner-infantil.jpg"
+            alt="Explorar coleção Adidas infantil" loading="lazy">
+
+          <div class="department-label">
+            <span>COLEÇÃO 03</span>
+            <h3>INFANTIL ↗</h3>
+          </div>
+        </a>
+      </div>
+    </section>
+
+    <!-- FRASE DE DESTAQUE -->
+    <section class="statement">
+      <span>ADIDAS / IMPULSE STORE</span>
+      <h2>SEU ESTILO NÃO TEM LIMITES.</h2>
+      <p>Três listras. Infinitas possibilidades.</p>
+    </section>
+
+    <!-- PRODUTOS EM DESTAQUE -->
+    <section class="container main-section" id="produtos">
+      <span class="eyebrow">SELEÇÃO IMPULSE</span>
+
+      <h2 class="display-title">
+        DESTAQUES<span>.</span>
+      </h2>
+
+      <div class="grid" id="destaques"></div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>© 2026 Impulse Store — Projeto demonstrativo.</p>
+  </footer>
+
+  <script>
+    const menuToggle = document.getElementById("menuToggle");
+    const menuNavegacao = document.getElementById("menuNavegacao");
+
+    menuToggle.addEventListener("click", () => {
+      const aberto = menuNavegacao.classList.toggle("aberto");
+      menuToggle.setAttribute("aria-expanded", String(aberto));
+    });
+  </script>
+</body>
+</html>

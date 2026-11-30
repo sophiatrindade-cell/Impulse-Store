@@ -1,0 +1,165 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Produto Puma | Impulse Store</title>
+
+  <link rel="stylesheet" href="produto.css">
+  <script src="colecoes.js" defer></script>
+  <script src="produto.js" defer></script>
+</head>
+
+<body>
+  <div class="promo">
+    IMPULSE STORE — PERFORMANCE E ESTILO
+  </div>
+
+  <header class="header">
+    <a href="../home/home.html" class="logo">
+      IMPULSE<span>STORE.</span>
+    </a>
+
+    <nav class="nav">
+      <a href="puma.html">PUMA</a>
+      <a href="feminino.html">FEMININO</a>
+      <a href="masculino.html">MASCULINO</a>
+      <a href="infantil.html">INFANTIL</a>
+    </nav>
+
+    <a class="cart" href="../favoritos/favoritos.html">
+      ♡ FAVORITOS
+    </a>
+
+    <a href="../carrinho/carrinho.html" class="cart">
+      CARRINHO <span id="cartCount">0</span>
+    </a>
+  </header>
+
+  <main class="container">
+    <div class="breadcrumb" id="breadcrumb">
+      PUMA /
+      <span id="breadcrumbNome">PRODUTO</span>
+    </div>
+
+    <section id="produtoNaoEncontrado" hidden>
+      <h2>Produto não encontrado</h2>
+      <p>
+        Não foi possível carregar este produto.
+        Volte para a coleção e tente novamente.
+      </p>
+      <a href="puma.html" class="voltar">
+        ← VOLTAR PARA PUMA
+      </a>
+    </section>
+
+    <section
+      class="produto-layout"
+      id="produtoDetalhes"
+      hidden
+    >
+      <div class="produto-imagem" id="produtoImagem">
+        CARREGANDO IMAGEM...
+      </div>
+
+      <div class="produto-info">
+        <span class="meta" id="produtoDepartamento">
+          PUMA
+        </span>
+
+        <h1 id="produtoNome"></h1>
+        <p id="produtoCategoria"></p>
+        <strong class="price" id="produtoPreco"></strong>
+        <p id="produtoDescricao"></p>
+
+        <div class="tamanhos">
+          <div class="tamanhos-topo">
+            <strong id="tituloTamanho">
+              ESCOLHA SEU TAMANHO
+            </strong>
+            <span id="tamanhoSelecionado">
+              Selecione um tamanho
+            </span>
+          </div>
+
+          <div
+            class="tamanhos-opcoes"
+            id="produtoTamanhos"
+          ></div>
+        </div>
+
+        <div class="quantidade-area">
+          <strong>QUANTIDADE</strong>
+
+          <div class="quantidade-controle">
+            <button type="button" id="menos"
+                    aria-label="Diminuir quantidade">
+              −
+            </button>
+
+            <span id="quantidade">1</span>
+
+            <button type="button" id="mais"
+                    aria-label="Aumentar quantidade">
+              +
+            </button>
+          </div>
+        </div>
+
+        <button
+          type="button"
+          class="buy"
+          id="adicionarCarrinho"
+        >
+          ADICIONAR AO CARRINHO
+        </button>
+
+        <p id="mensagem"
+           role="status"
+           aria-live="polite"></p>
+      </div>
+    </section>
+
+    <section class="beneficios">
+      <div>
+        <strong>ESCOLHA SEU TAMANHO</strong>
+        <p>Selecione uma das opções disponíveis no projeto.</p>
+      </div>
+
+      <div>
+        <strong>ADICIONE AO CARRINHO</strong>
+        <p>Seus produtos ficam salvos no carrinho da loja.</p>
+      </div>
+
+      <div>
+        <strong>IMPULSE STORE</strong>
+        <p>Estilo e performance em um só lugar.</p>
+      </div>
+    </section>
+
+    <section id="secaoRelacionados" hidden>
+      <div class="section-top">
+        <h2>VOCÊ TAMBÉM PODE GOSTAR</h2>
+      </div>
+
+      <div class="grid" id="relacionadosGrid"></div>
+    </section>
+
+    <a id="voltar" class="voltar" href="puma.html">
+      ← VOLTAR PARA A COLEÇÃO
+    </a>
+  </main>
+
+  <footer class="footer">
+    <p>© 2026 Impulse Store — Projeto demonstrativo.</p>
+  </footer>
+
+  <div
+    class="toast"
+    id="toast"
+    role="status"
+    aria-live="polite"
+  ></div>
+</body>
+</html>

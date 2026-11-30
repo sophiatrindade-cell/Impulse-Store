@@ -1,0 +1,601 @@
+
+/* ==========================================
+   IMPULSE STORE — ADIDAS
+   PÁGINA PRINCIPAL
+========================================== */
+
+@import url("colecoes.css");
+
+/* CORES E CONFIGURAÇÕES */
+
+:root {
+  --orange: #ff5a00;
+  --laranja: #ff5a00;
+  --preto: #080808;
+  --branco: #ffffff;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+button:focus-visible,
+a:focus-visible {
+  outline: 2px solid var(--orange);
+  outline-offset: 4px;
+}
+
+/* ==========================================
+   CABEÇALHO
+========================================== */
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 25px;
+  position: relative;
+  z-index: 20;
+}
+
+.header .logo {
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+.header .nav {
+  display: flex;
+  align-items: center;
+  gap: 25px;
+}
+
+.header .nav a {
+  transition: color .2s ease;
+}
+
+.header .nav a:hover,
+.header .nav a.active {
+  color: var(--orange);
+}
+
+/* FAVORITOS E CARRINHO */
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 22px;
+  flex-shrink: 0;
+}
+
+.favorites-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: white;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: color .2s ease;
+}
+
+.favorites-link:hover {
+  color: var(--orange);
+}
+
+.header-actions .cart {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+  text-decoration: none;
+}
+
+.header-actions .cart:hover {
+  color: var(--orange);
+}
+
+/* BOTÃO MENU MOBILE */
+
+.menu-toggle {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  padding: 0;
+  background: transparent;
+  border: 1px solid #444;
+  color: white;
+  font-size: 25px;
+  cursor: pointer;
+  transition: .2s ease;
+}
+
+.menu-toggle:hover {
+  border-color: var(--orange);
+  color: var(--orange);
+}
+
+/* ==========================================
+   BANNER PRINCIPAL
+========================================== */
+
+.adidas-hero {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  min-height: 620px;
+  background: #161616;
+  color: white;
+}
+
+.adidas-hero-content {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 70px 10%;
+  min-width: 0;
+}
+
+.adidas-hero .eyebrow {
+  color: var(--orange);
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.adidas-hero h1 {
+  font-family: "Barlow Condensed", sans-serif;
+  font-size: clamp(60px, 8vw, 125px);
+  font-weight: 900;
+  line-height: .88;
+  letter-spacing: -1px;
+  margin: 25px 0;
+}
+
+.adidas-hero h1 em {
+  color: var(--orange);
+  font-style: normal;
+}
+
+.adidas-hero p {
+  max-width: 430px;
+  line-height: 1.8;
+  color: #bbb;
+  font-size: 14px;
+}
+
+.primary-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 25px;
+  background: var(--orange);
+  color: #080808;
+  padding: 17px 24px;
+  font-size: 12px;
+  font-weight: 900;
+  letter-spacing: .5px;
+  text-decoration: none;
+  transition: background .2s, transform .2s;
+}
+
+.primary-link:hover {
+  background: white;
+  transform: translateY(-2px);
+}
+
+.adidas-hero-image {
+  background: #252525;
+  overflow: hidden;
+  min-width: 0;
+}
+
+.adidas-hero-image img {
+  width: 100%;
+  height: 100%;
+  min-height: 620px;
+  object-fit: cover;
+  display: block;
+}
+
+/* ==========================================
+   SEÇÕES PRINCIPAIS
+========================================== */
+
+.main-section {
+  padding-top: 85px;
+  padding-bottom: 95px;
+}
+
+.display-title {
+  font-family: "Barlow Condensed", sans-serif;
+  font-size: clamp(48px, 7vw, 90px);
+  font-weight: 900;
+  line-height: 1;
+  margin: 15px 0 35px;
+}
+
+.display-title span {
+  color: var(--orange);
+}
+
+/* ==========================================
+   COLEÇÕES
+========================================== */
+
+.department-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.department {
+  position: relative;
+  display: block;
+  height: 490px;
+  overflow: hidden;
+  background: #222;
+  color: white;
+  text-decoration: none;
+}
+
+.department img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform .35s ease;
+}
+
+.department:hover img {
+  transform: scale(1.05);
+}
+
+.department-label {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 55px 22px 22px;
+  background: linear-gradient(
+    transparent,
+    rgba(0, 0, 0, .93)
+  );
+  pointer-events: none;
+}
+
+.department-label span {
+  color: var(--orange);
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: 1px;
+}
+
+.department-label h3 {
+  font-family: "Barlow Condensed", sans-serif;
+  font-size: 42px;
+  font-weight: 900;
+  margin: 8px 0 0;
+  line-height: 1;
+}
+
+/* ==========================================
+   FAIXA DE DESTAQUE
+========================================== */
+
+.statement {
+  padding: 90px 5%;
+  text-align: center;
+  background: var(--orange);
+  color: #080808;
+}
+
+.statement > span {
+  font-size: 12px;
+  font-weight: 900;
+  letter-spacing: 3px;
+}
+
+.statement h2 {
+  font-family: "Barlow Condensed", sans-serif;
+  font-size: clamp(45px, 7vw, 90px);
+  font-weight: 900;
+  line-height: 1;
+  margin: 20px 0;
+}
+
+.statement p {
+  font-weight: 700;
+  font-size: 15px;
+}
+
+/* ==========================================
+   PRODUTOS EM DESTAQUE
+========================================== */
+
+#produtos {
+  scroll-margin-top: 30px;
+}
+
+#destaques {
+  width: 100%;
+  min-height: 100px;
+}
+
+/*
+  Os estilos dos cards continuam vindo
+  do arquivo colecoes.css.
+
+  Assim, mantemos os produtos padronizados
+  com as outras páginas da Adidas.
+*/
+
+/* ==========================================
+   RESPONSIVIDADE — NOTEBOOK
+========================================== */
+
+@media (max-width: 1150px) {
+  .header {
+    gap: 15px;
+  }
+
+  .header .nav {
+    gap: 15px;
+  }
+
+  .header-actions {
+    gap: 14px;
+  }
+
+  .favorites-link,
+  .header-actions .cart {
+    font-size: 10px;
+  }
+
+  .adidas-hero-content {
+    padding: 60px 8%;
+  }
+
+  .department {
+    height: 420px;
+  }
+}
+
+/* ==========================================
+   RESPONSIVIDADE — TABLET
+========================================== */
+
+@media (max-width: 900px) {
+  .header {
+    flex-wrap: wrap;
+  }
+
+  .menu-toggle {
+    display: inline-flex;
+    margin-left: auto;
+  }
+
+  .header .nav {
+    display: none;
+    order: 3;
+    width: 100%;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+  }
+
+  .header .nav.aberto {
+    display: flex;
+  }
+
+  .header .nav a {
+    display: block;
+    padding: 15px 0;
+    border-top: 1px solid #333;
+  }
+
+  .header-actions {
+    order: 2;
+  }
+
+  .adidas-hero {
+    grid-template-columns: 1fr;
+    min-height: 0;
+  }
+
+  .adidas-hero-content {
+    padding: 80px 7%;
+  }
+
+  .adidas-hero h1 {
+    font-size: clamp(65px, 12vw, 105px);
+  }
+
+  .adidas-hero-image img {
+    min-height: 350px;
+    height: 350px;
+  }
+
+  .department-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .department {
+    height: 380px;
+  }
+
+  .main-section {
+    padding-top: 65px;
+    padding-bottom: 75px;
+  }
+}
+
+/* ==========================================
+   RESPONSIVIDADE — CELULAR
+========================================== */
+
+@media (max-width: 600px) {
+  .header {
+    padding: 16px 15px;
+    gap: 12px;
+  }
+
+  .header .logo {
+    font-size: 25px;
+  }
+
+  .header-actions {
+    width: 100%;
+    justify-content: space-between;
+    order: 3;
+    padding-top: 8px;
+  }
+
+  .header .nav {
+    order: 4;
+  }
+
+  .favorites-link,
+  .header-actions .cart {
+    font-size: 11px;
+  }
+
+  .adidas-hero-content {
+    padding: 65px 20px;
+  }
+
+  .adidas-hero h1 {
+    font-size: clamp(56px, 13vw, 80px);
+    margin: 20px 0;
+  }
+
+  .adidas-hero p {
+    font-size: 13px;
+  }
+
+  .adidas-hero-image img {
+    height: 280px;
+    min-height: 280px;
+  }
+
+  .main-section {
+    padding-top: 55px;
+    padding-bottom: 65px;
+  }
+
+  .display-title {
+    font-size: clamp(44px, 10vw, 65px);
+  }
+
+  .department {
+    height: 330px;
+  }
+
+  .department-label h3 {
+    font-size: 36px;
+  }
+
+  .statement {
+    padding: 70px 20px;
+  }
+
+  .statement h2 {
+    font-size: clamp(45px, 11vw, 70px);
+  }
+
+  .primary-link {
+    padding: 15px 20px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .department img,
+  .primary-link {
+    transition: none;
+  }
+ 
+/* ==========================================
+   CORAÇÃO SOBRE A FOTO DO PRODUTO
+========================================== */
+
+.produto-imagem-container {
+  position: relative;
+  width: 100%;
+}
+
+.produto-imagem-favorito {
+  position: absolute;
+  top: 18px;
+  right: 18px;
+  z-index: 5;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 48px;
+  height: 48px;
+
+  background: #ffffff;
+  color: #080808;
+  border: 1px solid #dddddd;
+  border-radius: 50%;
+
+  font-size: 29px;
+  line-height: 1;
+  cursor: pointer;
+
+  transition:
+    background .2s,
+    color .2s,
+    transform .2s;
+}
+
+.produto-imagem-favorito:hover {
+  background: #ff5a00;
+  color: #ffffff;
+  transform: scale(1.08);
+}
+
+.produto-imagem-favorito[aria-pressed="true"] {
+  background: #ff5a00;
+  color: #ffffff;
+  border-color: #ff5a00;
+}
+
+.produto-imagem-favorito:focus-visible {
+  outline: 3px solid #ff5a00;
+  outline-offset: 3px;
+}
+
+@media (max-width: 600px) {
+  .produto-imagem-favorito {
+    top: 12px;
+    right: 12px;
+    width: 43px;
+    height: 43px;
+    font-size: 26px;
+  }
+}
+ 
+}

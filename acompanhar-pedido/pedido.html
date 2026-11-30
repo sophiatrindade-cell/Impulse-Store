@@ -1,0 +1,431 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+  >
+
+  <title>Acompanhar Pedido | Impulse Store</title>
+
+  <link
+    rel="preconnect"
+    href="https://fonts.googleapis.com"
+  >
+
+  <link
+    rel="preconnect"
+    href="https://fonts.gstatic.com"
+    crossorigin
+  >
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800;900&family=Inter:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  >
+
+  <link rel="stylesheet" href="pedido.css">
+  <script src="pedido.js" defer></script>
+</head>
+
+<body>
+
+  <!-- FAIXA SUPERIOR -->
+  <div class="aviso-topo">
+    IMPULSE STORE — SEU ESTILO EM MOVIMENTO
+  </div>
+
+  <!-- CABEÇALHO -->
+  <header class="cabecalho">
+
+    <a
+      class="logo"
+      href="../home/home.html"
+    >
+      IMPULSE<span>STORE.</span>
+    </a>
+
+    <nav aria-label="Navegação principal">
+
+      <a href="../home/home.html">
+        INÍCIO
+      </a>
+
+      <a href="../produtos-catalogo/produtos.html">
+        PRODUTOS & CATÁLOGO
+      </a>
+
+      <a href="../carrinho/carrinho.html">
+        CARRINHO
+      </a>
+
+      <a href="../favoritos/favoritos.html">
+        ♡ FAVORITOS
+      </a>
+
+    </nav>
+
+  </header>
+
+  <!-- CONTEÚDO -->
+  <main class="container">
+
+    <a
+      class="voltar"
+      href="../home/home.html"
+    >
+      ← VOLTAR PARA A LOJA
+    </a>
+
+    <span class="etiqueta">
+      IMPULSE STORE / MEUS PEDIDOS
+    </span>
+
+    <h1>
+      ACOMPANHE SEU <em>PEDIDO.</em>
+    </h1>
+
+    <p class="subtitulo">
+      Confira os detalhes da sua compra e acompanhe
+      as etapas demonstrativas do pedido.
+    </p>
+
+    <!-- BUSCA -->
+    <section class="painel busca">
+
+      <h2>LOCALIZAR PEDIDO</h2>
+
+      <label for="numeroBusca">
+        NÚMERO DO PEDIDO
+      </label>
+
+      <div class="campo-busca">
+
+        <input
+          type="text"
+          id="numeroBusca"
+          placeholder="Ex.: IMP-123456789"
+          autocomplete="off"
+        >
+
+        <button
+          id="buscarPedido"
+          type="button"
+        >
+          BUSCAR ↗
+        </button>
+
+      </div>
+
+      <p
+        id="mensagemBusca"
+        role="status"
+        aria-live="polite"
+      ></p>
+
+    </section>
+
+    <!-- RESULTADO -->
+    <div id="resultado" hidden>
+
+      <!-- CONFIRMAÇÃO -->
+      <section class="confirmacao">
+
+        <div class="confirmacao-icone">
+          ✓
+        </div>
+
+        <div>
+          <span class="etiqueta">
+            COMPRA DEMONSTRATIVA REGISTRADA
+          </span>
+
+          <h2>
+            PEDIDO <em>CONFIRMADO!</em>
+          </h2>
+
+          <p>
+            Seu pedido foi registrado neste navegador.
+            Confira abaixo os detalhes da compra.
+          </p>
+        </div>
+
+      </section>
+
+      <!-- IDENTIFICAÇÃO DO PEDIDO -->
+      <section class="painel pedido-topo">
+
+        <div>
+
+          <span class="etiqueta">
+            DETALHES DO PEDIDO
+          </span>
+
+          <h2 id="numeroPedido"></h2>
+
+          <p id="dataPedido"></p>
+
+        </div>
+
+        <span
+          class="status"
+          id="statusPedido"
+        >
+          PEDIDO CONFIRMADO
+        </span>
+
+      </section>
+
+      <!-- ACOMPANHAMENTO -->
+      <section class="painel acompanhamento">
+
+        <h2>STATUS DO PEDIDO</h2>
+
+        <p class="descricao">
+          Este acompanhamento é demonstrativo.
+          As etapas não são atualizadas por uma
+          transportadora real.
+        </p>
+
+        <div class="etapas">
+
+          <div class="etapa ativa">
+
+            <span class="circulo">
+              ✓
+            </span>
+
+            <div>
+              <strong>
+                PEDIDO CONFIRMADO
+              </strong>
+
+              <small>
+                Seu pedido foi registrado.
+              </small>
+            </div>
+
+          </div>
+
+          <div class="etapa">
+
+            <span class="circulo">
+              2
+            </span>
+
+            <div>
+              <strong>
+                EM PREPARAÇÃO
+              </strong>
+
+              <small>
+                Aguardando atualização demonstrativa.
+              </small>
+            </div>
+
+          </div>
+
+          <div class="etapa">
+
+            <span class="circulo">
+              3
+            </span>
+
+            <div>
+              <strong>
+                ENVIADO
+              </strong>
+
+              <small>
+                Aguardando atualização demonstrativa.
+              </small>
+            </div>
+
+          </div>
+
+          <div class="etapa">
+
+            <span class="circulo">
+              4
+            </span>
+
+            <div>
+              <strong>
+                ENTREGUE
+              </strong>
+
+              <small>
+                Aguardando atualização demonstrativa.
+              </small>
+            </div>
+
+          </div>
+
+        </div>
+
+      </section>
+
+      <!-- DETALHES DA COMPRA -->
+      <div class="detalhes">
+
+        <!-- PRODUTOS E VALORES -->
+        <section class="painel">
+
+          <h2>PRODUTOS DO PEDIDO</h2>
+
+          <div id="produtosPedido"></div>
+
+          <!-- RESUMO FINANCEIRO -->
+          <div class="resumo-valores">
+
+            <div class="linha-valor">
+              <span>Subtotal</span>
+              <strong id="subtotalPedido">
+                R$ 0,00
+              </strong>
+            </div>
+
+            <div class="linha-valor">
+              <span>Desconto</span>
+              <strong id="descontoPedido">
+                R$ 0,00
+              </strong>
+            </div>
+
+            <div class="linha-valor">
+              <span>Frete</span>
+              <strong id="fretePedido">
+                GRÁTIS
+              </strong>
+            </div>
+
+          </div>
+
+          <div class="total">
+
+            <span>
+              TOTAL DO PEDIDO
+            </span>
+
+            <strong id="valorTotal">
+              R$ 0,00
+            </strong>
+
+          </div>
+
+        </section>
+
+        <!-- INFORMAÇÕES DA COMPRA -->
+        <section class="painel">
+
+          <h2>INFORMAÇÕES DA COMPRA</h2>
+
+          <div class="info">
+
+            <strong>CLIENTE</strong>
+
+            <p id="cliente"></p>
+
+          </div>
+
+          <div class="info">
+
+            <strong>ENDEREÇO DE ENTREGA</strong>
+
+            <p id="enderecoEntrega"></p>
+
+          </div>
+
+          <div class="info">
+
+            <strong>TIPO DE ENTREGA</strong>
+
+            <p id="tipoEntrega">
+              Entrega econômica
+            </p>
+
+          </div>
+
+          <div class="info">
+
+            <strong>FORMA DE PAGAMENTO</strong>
+
+            <p id="formaPagamento"></p>
+
+          </div>
+
+          <div class="info">
+
+            <strong>CUPOM UTILIZADO</strong>
+
+            <p id="cupomPedido">
+              Nenhum cupom aplicado
+            </p>
+
+          </div>
+
+          <p class="aviso-demonstrativo">
+            Esta compra é uma simulação acadêmica.
+            Nenhum pagamento ou envio real foi realizado.
+          </p>
+
+        </section>
+
+      </div>
+
+      <!-- AÇÕES -->
+      <div class="acoes-pedido">
+
+        <a
+          class="botao-link"
+          href="../produtos-catalogo/produtos.html"
+        >
+          CONTINUAR COMPRANDO ↗
+        </a>
+
+        <a
+          class="botao-secundario"
+          href="../carrinho/carrinho.html"
+        >
+          VOLTAR AO CARRINHO
+        </a>
+
+      </div>
+
+    </div>
+
+    <!-- HISTÓRICO / PEDIDO NÃO SELECIONADO -->
+    <section
+      id="semPedido"
+      class="painel vazio"
+    >
+
+      <h2>ENCONTRE SEU PEDIDO</h2>
+
+      <p>
+        Digite o número recebido após finalizar a compra
+        ou consulte um dos pedidos salvos neste navegador.
+      </p>
+
+      <div id="historico"></div>
+
+      <a
+        class="botao-link"
+        href="../produtos-catalogo/produtos.html"
+      >
+        CONTINUAR COMPRANDO ↗
+      </a>
+
+    </section>
+
+  </main>
+
+  <!-- RODAPÉ -->
+  <footer>
+    © 2026 IMPULSE STORE — PROJETO DEMONSTRATIVO
+  </footer>
+
+</body>
+</html>

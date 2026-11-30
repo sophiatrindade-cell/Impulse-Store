@@ -1,0 +1,377 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Explore a coleção Puma na Impulse Store.">
+  <title>Puma | Impulse Store</title>
+
+  <link rel="stylesheet" href="puma.css">
+
+  <script
+    src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"
+    defer>
+  </script>
+  <script src="puma.js" defer></script>
+</head>
+
+<body>
+  <div class="barra-topo">
+    IMPULSE STORE — PERFORMANCE, ESTILO E MOVIMENTO
+  </div>
+
+  <header class="cabecalho">
+    <div class="cabecalho-interno">
+      <a href="../home/home.html" class="logo">
+        <img src="../imagens/logo.png.png" alt="Impulse Store">
+      </a>
+
+      <nav class="navegacao" id="navegacao">
+        <a href="../home/home.html">Início</a>
+        <a href="#departamentos">Departamentos</a>
+        <a href="#categorias">Categorias</a>
+        <a href="#produtos">Produtos</a>
+      </nav>
+
+      <div class="acoes">
+        <a href="../login/login.html" aria-label="Minha conta">
+          <i data-lucide="user-round"></i>
+        </a>
+
+        <a href="../favoritos/favoritos.html"
+           aria-label="Meus favoritos"
+           title="Favoritos">
+          <i data-lucide="heart"></i>
+        </a>
+
+        <a href="../carrinho/carrinho.html"
+           class="carrinho-icone"
+           aria-label="Carrinho">
+          <i data-lucide="shopping-bag"></i>
+          <span id="contadorCarrinho">0</span>
+        </a>
+
+        <button type="button"
+                id="botaoMenu"
+                class="botao-menu"
+                aria-label="Abrir menu"
+                aria-expanded="false">
+          <i data-lucide="menu"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-texto">
+        <div class="marca-linha">
+          <span class="linha-laranja"></span>
+          COLEÇÃO PUMA / IMPULSE STORE
+        </div>
+
+        <h1>FOREVER.<br><span>FASTER.</span></h1>
+
+        <p>
+          Encontre seu ritmo. Descubra peças para treinar,
+          explorar a cidade e expressar seu estilo.
+        </p>
+
+        <div class="hero-botoes">
+          <a href="#produtos" class="botao-principal">
+            EXPLORAR PRODUTOS
+            <i data-lucide="arrow-up-right"></i>
+          </a>
+
+          <a href="#departamentos" class="botao-secundario">
+            VER DEPARTAMENTOS
+          </a>
+        </div>
+
+        <div class="hero-rodape">
+          <span>SPORT / STYLE / CULTURE</span>
+          <span>01 — 04</span>
+        </div>
+      </div>
+
+      <div class="hero-foto espaco-foto"
+           data-foto="puma-hero.jpg">
+        <span class="foto-indicacao">
+          FOTO PRINCIPAL DA CAMPANHA PUMA
+        </span>
+        <span class="hero-palavra">PUMA</span>
+      </div>
+    </section>
+
+    <div class="faixa-movimento">
+      <div>
+        <span>MOVE WITH CONFIDENCE</span>
+        <i data-lucide="asterisk"></i>
+        <span>OWN YOUR STYLE</span>
+        <i data-lucide="asterisk"></i>
+        <span>FOREVER FASTER</span>
+      </div>
+    </div>
+
+    <section class="secao container" id="departamentos">
+      <div class="cabecalho-secao">
+        <div>
+          <span class="sobretitulo">ESCOLHA SEU UNIVERSO</span>
+          <h2>EXPLORE POR <em>DEPARTAMENTO.</em></h2>
+        </div>
+        <p>
+          Uma coleção para diferentes estilos,
+          idades e formas de se movimentar.
+        </p>
+      </div>
+
+      <div class="grid-departamentos">
+        <a href="feminino.html" class="departamento">
+          <div class="departamento-foto espaco-foto"
+               data-foto="puma-feminino.jpg">
+            <span class="foto-indicacao">FOTO FEMININO</span>
+          </div>
+          <div class="departamento-info">
+            <span>01 / COLEÇÃO</span>
+            <h3>FEMININO</h3>
+            <div class="departamento-link">
+              EXPLORAR
+              <i data-lucide="arrow-up-right"></i>
+            </div>
+          </div>
+        </a>
+
+        <a href="masculino.html" class="departamento">
+          <div class="departamento-foto espaco-foto"
+               data-foto="puma-masculino.jpg">
+            <span class="foto-indicacao">FOTO MASCULINO</span>
+          </div>
+          <div class="departamento-info">
+            <span>02 / COLEÇÃO</span>
+            <h3>MASCULINO</h3>
+            <div class="departamento-link">
+              EXPLORAR
+              <i data-lucide="arrow-up-right"></i>
+            </div>
+          </div>
+        </a>
+
+        <a href="infantil.html" class="departamento">
+          <div class="departamento-foto espaco-foto"
+               data-foto="puma-infantil.jpg">
+            <span class="foto-indicacao">FOTO INFANTIL</span>
+          </div>
+          <div class="departamento-info">
+            <span>03 / COLEÇÃO</span>
+            <h3>INFANTIL</h3>
+            <div class="departamento-link">
+              EXPLORAR
+              <i data-lucide="arrow-up-right"></i>
+            </div>
+          </div>
+        </a>
+      </div>
+    </section>
+
+    <section class="secao secao-categorias" id="categorias">
+      <div class="container">
+        <div class="cabecalho-secao">
+          <div>
+            <span class="sobretitulo">DO TREINO AO DIA A DIA</span>
+            <h2>ENCONTRE O QUE <em>MOVE VOCÊ.</em></h2>
+          </div>
+        </div>
+
+        <div class="grid-categorias">
+          <a href="#produtos"
+             class="categoria"
+             data-filtro-categoria="Calçados">
+            <div class="categoria-icone">
+              <i data-lucide="footprints"></i>
+            </div>
+            <span>01</span>
+            <h3>CALÇADOS</h3>
+            <p>Corrida, lifestyle e performance.</p>
+            <i data-lucide="arrow-up-right" class="seta"></i>
+          </a>
+
+          <a href="#produtos"
+             class="categoria"
+             data-filtro-categoria="Roupas">
+            <div class="categoria-icone">
+              <i data-lucide="shirt"></i>
+            </div>
+            <span>02</span>
+            <h3>ROUPAS</h3>
+            <p>Peças para todos os movimentos.</p>
+            <i data-lucide="arrow-up-right" class="seta"></i>
+          </a>
+
+          <a href="#produtos"
+             class="categoria"
+             data-filtro-categoria="Acessórios">
+            <div class="categoria-icone">
+              <i data-lucide="backpack"></i>
+            </div>
+            <span>03</span>
+            <h3>ACESSÓRIOS</h3>
+            <p>Os detalhes que fazem a diferença.</p>
+            <i data-lucide="arrow-up-right" class="seta"></i>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="campanha">
+      <div class="campanha-foto espaco-foto"
+           data-foto="puma-campanha.jpg">
+        <span class="foto-indicacao">FOTO DE CAMPANHA</span>
+      </div>
+
+      <div class="campanha-texto">
+        <span class="sobretitulo">PUMA / IMPULSE EDIT</span>
+        <h2>
+          O ESTILO<br>
+          NÃO TEM<br>
+          <em>LIMITES.</em>
+        </h2>
+        <p>
+          Performance e atitude se encontram em uma
+          seleção criada para acompanhar cada passo.
+        </p>
+        <a href="#produtos" class="botao-principal">
+          CONHEÇA A COLEÇÃO
+          <i data-lucide="arrow-up-right"></i>
+        </a>
+      </div>
+    </section>
+
+    <section class="secao container secao-produtos" id="produtos">
+      <div class="cabecalho-secao">
+        <div>
+          <span class="sobretitulo">SELEÇÃO IMPULSE STORE</span>
+          <h2>DESCUBRA A <em>COLEÇÃO.</em></h2>
+        </div>
+        <p>
+          Explore modelos, encontre seu tamanho
+          e adicione seus favoritos ao carrinho.
+        </p>
+      </div>
+
+      <div class="barra-filtros">
+        <div class="filtros-principais">
+          <label>
+            Departamento
+            <select id="filtroDepartamento">
+              <option value="Todos">Todos</option>
+              <option value="Feminino">Feminino</option>
+              <option value="Masculino">Masculino</option>
+              <option value="Infantil">Infantil</option>
+            </select>
+          </label>
+
+          <label>
+            Categoria
+            <select id="filtroCategoria">
+              <option value="Todas">Todas</option>
+              <option value="Calçados">Calçados</option>
+              <option value="Roupas">Roupas</option>
+              <option value="Acessórios">Acessórios</option>
+            </select>
+          </label>
+
+          <label>
+            Preço máximo
+            <select id="filtroPreco">
+              <option value="0">Qualquer preço</option>
+              <option value="150">Até R$ 150</option>
+              <option value="300">Até R$ 300</option>
+              <option value="500">Até R$ 500</option>
+              <option value="1000">Até R$ 1.000</option>
+            </select>
+          </label>
+
+          <label>
+            Ordenar por
+            <select id="ordenacao">
+              <option value="padrao">Destaques</option>
+              <option value="menor">Menor preço</option>
+              <option value="maior">Maior preço</option>
+              <option value="nome">Nome A–Z</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="busca-produtos">
+          <i data-lucide="search"></i>
+          <input
+            type="search"
+            id="buscaProdutos"
+            placeholder="Buscar na coleção..."
+            aria-label="Buscar produtos Puma">
+        </div>
+      </div>
+
+      <div class="resultado-barra">
+        <span id="totalProdutos">0 produtos</span>
+        <button id="limparFiltros" type="button">
+          <i data-lucide="rotate-ccw"></i>
+          Limpar filtros
+        </button>
+      </div>
+
+      <div id="gridProdutos" class="grid-produtos"></div>
+
+      <div id="semResultados" class="sem-resultados" hidden>
+        <i data-lucide="search-x"></i>
+        <h3>NENHUM PRODUTO ENCONTRADO.</h3>
+        <p>
+          Tente alterar os filtros ou pesquisar outro nome.
+        </p>
+      </div>
+    </section>
+
+    <section class="encerramento">
+      <span class="sobretitulo">IMPULSE STORE / PUMA</span>
+      <h2>ENCONTRE SEU <em>PRÓXIMO PASSO.</em></h2>
+      <a href="#produtos" class="botao-principal">
+        VOLTAR À COLEÇÃO
+        <i data-lucide="arrow-up-right"></i>
+      </a>
+    </section>
+  </main>
+
+  <footer class="rodape">
+    <div class="container rodape-conteudo">
+      <div>
+        <h3>IMPULSE<span>STORE.</span></h3>
+        <p>Estilo e performance em movimento.</p>
+      </div>
+
+      <nav>
+        <a href="../home/home.html">Início</a>
+        <a href="../produtos-catalogo/produtos.html">Catálogo</a>
+        <a href="../carrinho/carrinho.html">Carrinho</a>
+        <a href="../login/login.html">Minha conta</a>
+      </nav>
+
+      <div class="rodape-direita">
+        <span>PROJETO DEMONSTRATIVO</span>
+        <p>Loja independente. Não afiliada à Puma.</p>
+      </div>
+    </div>
+
+    <div class="container rodape-final">
+      © 2026 Impulse Store
+    </div>
+  </footer>
+
+  <div
+    id="aviso"
+    class="aviso"
+    role="status"
+    aria-live="polite">
+  </div>
+</body>
+</html>

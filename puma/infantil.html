@@ -1,0 +1,127 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Puma Infantil | Impulse Store</title>
+  <link rel="stylesheet" href="colecoes.css">
+  <script src="colecoes.js" defer></script>
+</head>
+
+<body data-departamento="Infantil">
+
+  <div class="promo">
+    IMPULSE STORE — SUA ENERGIA, SEU ESTILO
+  </div>
+
+  <header class="header">
+    <a class="logo" href="../home/home.html">
+      IMPULSE<span>STORE.</span>
+    </a>
+
+    <nav class="nav">
+      <a href="puma.html">PUMA</a>
+      <a href="feminino.html">FEMININO</a>
+      <a href="masculino.html">MASCULINO</a>
+      <a href="infantil.html" class="active">INFANTIL</a>
+    </nav>
+
+    <a class="cart" href="../favoritos/favoritos.html">
+      ♡ FAVORITOS
+    </a>
+
+    <a class="cart" href="../carrinho/carrinho.html">
+      CARRINHO <span id="cartCount">0</span>
+    </a>
+  </header>
+
+  <section class="hero">
+    <span class="eyebrow">PUMA / COLEÇÃO INFANTIL</span>
+    <h1>INFANTIL<span>.</span></h1>
+
+    <p>
+      Conforto e atitude para os pequenos em cada aventura.
+      Descubra os produtos Puma para acompanhar cada movimento.
+    </p>
+
+    <a href="#catalogo">EXPLORAR PRODUTOS ↗</a>
+  </section>
+
+  <main class="container" id="catalogo">
+    <div class="section-top">
+      <div>
+        <span class="eyebrow">
+          ESCOLHA SEU PRÓXIMO FAVORITO
+        </span>
+        <h2>COLEÇÃO INFANTIL</h2>
+      </div>
+      <p id="count">Carregando produtos...</p>
+    </div>
+
+    <div class="toolbar">
+      <div class="field">
+        <label for="search">BUSCAR PRODUTO</label>
+        <input
+          type="search"
+          id="search"
+          placeholder="Digite o nome do produto"
+        >
+      </div>
+
+      <div class="field">
+        <label for="category">CATEGORIA</label>
+        <select id="category">
+          <option value="Todos">Todas</option>
+          <option value="Calçados">Calçados</option>
+          <option value="Roupas">Roupas</option>
+          <option value="Acessórios">Acessórios</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="maxPrice">PREÇO MÁXIMO</label>
+        <select id="maxPrice">
+          <option value="">Sem limite</option>
+          <option value="150">Até R$ 150</option>
+          <option value="250">Até R$ 250</option>
+          <option value="500">Até R$ 500</option>
+          <option value="800">Até R$ 800</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="sort">ORDENAR POR</label>
+        <select id="sort">
+          <option value="padrao">Destaques</option>
+          <option value="menor">Menor preço</option>
+          <option value="maior">Maior preço</option>
+          <option value="nome">Nome A–Z</option>
+        </select>
+      </div>
+
+      <button class="reset" id="reset" type="button">
+        LIMPAR
+      </button>
+    </div>
+
+    <div id="grid" class="grid"></div>
+
+    <div id="empty" class="empty">
+      Nenhum produto encontrado. Tente outro filtro.
+    </div>
+  </main>
+
+  <footer class="footer">
+    © 2026 IMPULSE STORE · PUMA INFANTIL ·
+    <a href="puma.html">VOLTAR À PUMA</a>
+  </footer>
+
+  <div
+    id="toast"
+    class="toast"
+    role="status"
+    aria-live="polite"
+  ></div>
+</body>
+</html>

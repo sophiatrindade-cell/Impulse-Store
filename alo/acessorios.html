@@ -1,0 +1,125 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Alo Acessórios | Impulse Store</title>
+
+  <link rel="stylesheet" href="colecoes.css">
+  <link rel="stylesheet" href="../cards-padrao/cards-padrao.css">
+
+  <script src="alo.js" defer></script>
+  <script src="colecoes.js" defer></script>
+</head>
+
+<body data-departamento="Acessórios">
+
+  <div class="promo">
+    IMPULSE STORE — MOVIMENTO É ESTILO
+  </div>
+
+  <header class="header">
+    <a class="logo" href="../home/home.html">
+      IMPULSE<span>STORE.</span>
+    </a>
+
+    <nav class="nav" aria-label="Coleções Alo Yoga">
+      <a href="alo.html">ALO YOGA</a>
+      <a href="feminino.html">FEMININO</a>
+      <a href="masculino.html">MASCULINO</a>
+      <a class="active" href="acessorios.html" aria-current="page">
+        ACESSÓRIOS
+      </a>
+    </nav>
+
+    <a class="cart favoritos-link"
+       href="../favoritos/favoritos.html">
+      ♥ FAVORITOS
+    </a>
+
+    <a class="cart" href="../carrinho/carrinho.html">
+      CARRINHO <span id="cartCount">0</span>
+    </a>
+  </header>
+
+  <section class="hero">
+    <span class="eyebrow">ALO YOGA / COLEÇÃO 03</span>
+    <h1>ACESSÓRIOS<span>.</span></h1>
+
+    <p>
+      Itens para complementar sua rotina,
+      seus treinos e seu estilo.
+    </p>
+
+    <a href="#produtos">EXPLORAR COLEÇÃO ↗</a>
+  </section>
+
+  <main class="container collection-main" id="produtos">
+
+    <div class="section-top">
+      <div>
+        <span class="eyebrow">ALO YOGA</span>
+        <h2>ACESSÓRIOS ALO YOGA</h2>
+      </div>
+
+      <p id="count" aria-live="polite">0 produtos</p>
+    </div>
+
+    <div class="toolbar">
+      <div class="field">
+        <label for="search">BUSCAR</label>
+        <input id="search" type="search"
+               placeholder="Nome do produto...">
+      </div>
+
+      <div class="field">
+        <label for="category">CATEGORIA</label>
+        <select id="category">
+          <option value="Todos">Todas</option>
+          <option value="Roupas">Roupas</option>
+          <option value="Calçados">Calçados</option>
+          <option value="Acessórios">Acessórios</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="maxPrice">PREÇO MÁXIMO</label>
+        <select id="maxPrice">
+          <option value="">Todos</option>
+          <option value="300">Até R$ 300</option>
+          <option value="500">Até R$ 500</option>
+          <option value="700">Até R$ 700</option>
+          <option value="1000">Até R$ 1.000</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="sort">ORDENAR</label>
+        <select id="sort">
+          <option value="padrao">Destaques</option>
+          <option value="menor">Menor preço</option>
+          <option value="maior">Maior preço</option>
+          <option value="nome">Nome A–Z</option>
+        </select>
+      </div>
+
+      <button class="reset" id="reset" type="button">
+        LIMPAR
+      </button>
+    </div>
+
+    <div class="grid" id="grid"></div>
+
+    <p class="empty" id="empty" hidden>
+      Nenhum produto encontrado.
+    </p>
+  </main>
+
+  <footer class="footer">
+    <a href="alo.html">← VOLTAR PARA ALO YOGA</a>
+    <p>© 2026 Impulse Store — Projeto demonstrativo.</p>
+  </footer>
+
+</body>
+</html>

@@ -1,0 +1,149 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Produtos & Catálogo | Impulse Store</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="produtos.css">
+
+  <script src="catalogo-dados.js" defer></script>
+  <script src="produtos.js" defer></script>
+</head>
+<body>
+  <div class="announcement">
+    IMPULSE STORE — MOVIMENTO É ESTILO
+  </div>
+
+  <header class="site-header">
+    <a class="brand" href="../home/home.html">
+      IMPULSE<span>STORE.</span>
+    </a>
+
+    <nav aria-label="Menu principal">
+      <a href="../home/home.html">INÍCIO</a>
+      <a href="#catalogo" aria-current="page">PRODUTOS</a>
+      <a href="#marcas">MARCAS</a>
+      <a href="../acompanhar-pedido/pedido.html">MEUS PEDIDOS</a>
+    </nav>
+
+    <a class="cart-link" href="../carrinho/carrinho.html">
+      CARRINHO <span id="contadorCarrinho">0</span> ↗
+    </a>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-content">
+        <span class="eyebrow">
+          IMPULSE STORE / TODAS AS MARCAS
+        </span>
+
+        <h1>SEU ESTILO.<br><em>SEU MOVIMENTO.</em></h1>
+
+        <p>
+          Explore nossa seleção de Nike, Adidas, Puma e Alo Yoga.
+          Encontre sua próxima peça favorita.
+        </p>
+
+        <a class="button" href="#catalogo">
+          EXPLORAR CATÁLOGO ↗
+        </a>
+      </div>
+
+      <div class="hero-graphic" aria-hidden="true">
+        <span>MOVE<br>YOUR<br>WAY<span class="dot">.</span></span>
+      </div>
+    </section>
+
+    <section class="content-section" id="catalogo">
+      <div class="section-heading">
+        <div>
+          <span class="eyebrow">
+            ENCONTRE O QUE COMBINA COM VOCÊ
+          </span>
+          <h2>PRODUTOS <span>&</span> CATÁLOGO.</h2>
+        </div>
+
+        <p id="resultCount" aria-live="polite"></p>
+      </div>
+
+      <div class="filters">
+        <label class="search-label" for="search">
+          BUSCAR PRODUTOS
+        </label>
+
+        <input
+          id="search"
+          type="search"
+          placeholder="Tênis, legging, camiseta..."
+          autocomplete="off"
+        >
+
+        <div class="filter-buttons" id="brandFilters"
+          aria-label="Filtrar por marca">
+
+          <button type="button" class="active"
+            data-brand="Todas" aria-pressed="true">
+            TODAS
+          </button>
+
+          <button type="button" data-brand="Nike"
+            aria-pressed="false">NIKE</button>
+
+          <button type="button" data-brand="Adidas"
+            aria-pressed="false">ADIDAS</button>
+
+          <button type="button" data-brand="Puma"
+            aria-pressed="false">PUMA</button>
+
+          <button type="button" data-brand="Alo Yoga"
+            aria-pressed="false">ALO YOGA</button>
+        </div>
+      </div>
+
+      <div class="product-grid" id="productGrid"></div>
+
+      <p class="empty-state" id="emptyState" hidden>
+        Nenhum produto encontrado. Tente outra busca ou marca.
+      </p>
+    </section>
+
+    <section class="content-section brands-section" id="marcas">
+      <span class="eyebrow">CONHEÇA NOSSAS COLEÇÕES</span>
+      <h2>ESCOLHA SUA <span>MARCA.</span></h2>
+
+      <div class="brand-grid">
+        <a href="../nike/nike.html">
+          <strong>NIKE</strong>
+          <small>JUST DO IT ↗</small>
+        </a>
+
+        <a href="../adidas/adidas.html">
+          <strong>ADIDAS</strong>
+          <small>IMPOSSIBLE IS NOTHING ↗</small>
+        </a>
+
+        <a href="../puma/puma.html">
+          <strong>PUMA</strong>
+          <small>FOREVER FASTER ↗</small>
+        </a>
+
+        <a href="../alo/alo.html">
+          <strong>ALO YOGA</strong>
+          <small>MOVE WITH INTENTION ↗</small>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    © 2026 IMPULSE STORE — PROJETO DEMONSTRATIVO
+  </footer>
+</body>
+</html>

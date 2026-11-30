@@ -1,0 +1,389 @@
+
+/* ==========================================
+   IMPULSE STORE — NIKE
+   ARQUIVO: nike.css
+   PADRÃO VISUAL PUMA / ALO YOGA
+========================================== */
+
+@import url("colecoes.css");
+
+/* ==========================================
+   BANNER PRINCIPAL
+========================================== */
+
+.nike-hero {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  min-height: 620px;
+  background: linear-gradient(120deg, #242424, #080808);
+}
+
+.nike-hero-content {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 70px 9%;
+}
+
+.nike-hero .eyebrow {
+  color: var(--orange);
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.nike-hero h1 {
+  margin: 28px 0;
+  font-family: "Barlow Condensed", sans-serif;
+  font-size: clamp(85px, 11vw, 165px);
+  font-weight: 900;
+  line-height: .85;
+  letter-spacing: -2px;
+  text-transform: uppercase;
+}
+
+.nike-hero h1 em {
+  color: var(--orange);
+  font-style: normal;
+}
+
+.nike-hero p {
+  max-width: 430px;
+  color: #BBBBBB;
+  font-size: 15px;
+  line-height: 1.8;
+}
+
+.primary-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 52px;
+  margin-top: 28px;
+  padding: 17px 26px;
+  background: var(--orange);
+  color: #080808;
+  border: 2px solid var(--orange);
+  border-radius: 4px;
+  font-size: 12px;
+  font-weight: 900;
+  text-align: center;
+  transition: background .2s, color .2s;
+}
+
+.primary-link:hover {
+  background: #FF8239;
+  border-color: #FF8239;
+  color: #080808;
+}
+
+/* ==========================================
+   IMAGEM DO BANNER
+========================================== */
+
+.nike-hero-image {
+  position: relative;
+  min-height: 620px;
+  background: #252525;
+  overflow: hidden;
+}
+
+.nike-hero-image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 620px;
+  object-fit: cover;
+  object-position: center;
+}
+
+/* ==========================================
+   SEÇÕES PRINCIPAIS
+========================================== */
+
+.main-section {
+  padding-top: 85px;
+  padding-bottom: 95px;
+}
+
+.display-title {
+  margin: 15px 0 35px;
+  font-family: "Barlow Condensed", sans-serif;
+  font-size: clamp(48px, 7vw, 90px);
+  font-weight: 900;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.display-title span {
+  color: var(--orange);
+}
+
+/* ==========================================
+   GRADE DE DEPARTAMENTOS
+========================================== */
+
+.department-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
+}
+
+.department {
+  position: relative;
+  display: block;
+  height: 490px;
+  background: #252525;
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  overflow: hidden;
+  transition: border-color .2s, transform .2s;
+}
+
+.department:hover {
+  border-color: var(--orange);
+  transform: translateY(-4px);
+}
+
+.department img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  transition: transform .4s;
+}
+
+.department:hover img {
+  transform: scale(1.06);
+}
+
+/* ==========================================
+   TEXTO SOBRE AS CATEGORIAS
+========================================== */
+
+.department-label {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 2;
+  padding: 75px 25px 28px;
+  background: linear-gradient(
+    to bottom,
+    transparent,
+    rgba(0, 0, 0, .92)
+  );
+}
+
+.department-label span {
+  color: var(--orange);
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.department-label h3 {
+  margin: 8px 0 0;
+  color: white;
+  font-family: "Barlow Condensed", sans-serif;
+  font-size: clamp(32px, 3vw, 45px);
+  font-weight: 900;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+/* ==========================================
+   FAIXA DE DESTAQUE
+========================================== */
+
+.statement {
+  padding: 95px 5%;
+  background: var(--orange);
+  color: #080808;
+  text-align: center;
+}
+
+.statement span {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 900;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+}
+
+.statement h2 {
+  max-width: 1100px;
+  margin: 20px auto;
+  font-family: "Barlow Condensed", sans-serif;
+  font-size: clamp(45px, 7vw, 90px);
+  font-weight: 900;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.statement p {
+  max-width: 650px;
+  margin: 0 auto;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.8;
+}
+
+/* ==========================================
+   AJUSTES PARA LINKS E INTERAÇÕES
+========================================== */
+
+.primary-link:focus-visible,
+.department:focus-visible {
+  outline: 3px solid var(--orange);
+  outline-offset: 4px;
+}
+
+/* ==========================================
+   RESPONSIVIDADE — TABLETS
+========================================== */
+
+@media (max-width: 1100px) {
+  .nike-hero {
+    min-height: 520px;
+  }
+
+  .nike-hero-content {
+    padding: 55px 7%;
+  }
+
+  .nike-hero h1 {
+    font-size: clamp(70px, 10vw, 125px);
+  }
+
+  .nike-hero-image,
+  .nike-hero-image img {
+    min-height: 520px;
+  }
+
+  .department {
+    height: 400px;
+  }
+
+  .department-label {
+    padding: 60px 18px 24px;
+  }
+}
+
+/* ==========================================
+   RESPONSIVIDADE — CELULARES E TABLETS
+========================================== */
+
+@media (max-width: 850px) {
+  .nike-hero {
+    grid-template-columns: 1fr;
+  }
+
+  .nike-hero-content {
+    padding: 70px 6%;
+  }
+
+  .nike-hero h1 {
+    font-size: clamp(70px, 12vw, 110px);
+  }
+
+  .nike-hero-image {
+    min-height: 350px;
+  }
+
+  .nike-hero-image img {
+    min-height: 350px;
+    height: 350px;
+  }
+
+  .main-section {
+    padding-top: 65px;
+    padding-bottom: 70px;
+  }
+
+  .department-grid {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  .department {
+    height: 380px;
+  }
+
+  .department-label h3 {
+    font-size: 42px;
+  }
+
+  .statement {
+    padding: 70px 6%;
+  }
+}
+
+/* ==========================================
+   RESPONSIVIDADE — CELULARES PEQUENOS
+========================================== */
+
+@media (max-width: 480px) {
+  .nike-hero-content {
+    padding: 60px 5%;
+  }
+
+  .nike-hero h1 {
+    margin: 20px 0;
+    font-size: 70px;
+    letter-spacing: -1px;
+  }
+
+  .nike-hero p {
+    font-size: 13px;
+  }
+
+  .primary-link {
+    width: 100%;
+    padding: 15px 18px;
+    font-size: 11px;
+  }
+
+  .nike-hero-image,
+  .nike-hero-image img {
+    min-height: 280px;
+    height: 280px;
+  }
+
+  .main-section {
+    padding-top: 50px;
+    padding-bottom: 55px;
+  }
+
+  .display-title {
+    font-size: 48px;
+  }
+
+  .department {
+    height: 330px;
+  }
+
+  .department-label {
+    padding: 60px 20px 22px;
+  }
+
+  .department-label h3 {
+    font-size: 36px;
+  }
+
+  .statement {
+    padding: 60px 5%;
+  }
+
+  .statement h2 {
+    font-size: 48px;
+  }
+
+  .statement p {
+    font-size: 13px;
+  }
+}

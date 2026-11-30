@@ -1,0 +1,529 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Explore a coleção Nike na Impulse Store.">
+
+  <title>Nike | Impulse Store</title>
+
+  <!-- PADRÃO VISUAL DA PUMA -->
+  <link rel="stylesheet" href="../puma/puma.css">
+
+  <!-- CARDS DA NIKE -->
+  <link rel="stylesheet" href="colecoes.css">
+
+  <!-- ÍCONES -->
+  <script
+    src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"
+    defer>
+  </script>
+
+  <!-- PRODUTOS E FUNCIONALIDADES DA NIKE -->
+  <script src="nike.js" defer></script>
+  <script src="colecoes.js" defer></script>
+
+  <style>
+    /* AJUSTES EXCLUSIVOS DA PÁGINA NIKE */
+
+    .hero-foto,
+    .departamento-foto,
+    .campanha-foto {
+      background-position: center;
+      background-size: cover;
+      background-repeat: no-repeat;
+    }
+
+    .hero-foto {
+      background-image: url("../imagens/nike-banner-principal.jpg");
+    }
+
+    .hero-foto .hero-palavra {
+      position: absolute;
+      z-index: 2;
+    }
+
+    .departamento-feminino {
+      background-image: url("../imagens/nike-banner-feminino.jpg");
+    }
+
+    .departamento-masculino {
+      background-image: url("../imagens/nike-banner-masculino.jpg");
+    }
+
+    .departamento-infantil {
+      background-image: url("../imagens/nike-banner-infantil.jpg");
+    }
+
+    .campanha-foto {
+      background-image: url("../imagens/nike-banner-principal.jpg");
+    }
+
+    .grid-destaques {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 30px 22px;
+    }
+
+    .grid-destaques .product {
+      min-width: 0;
+    }
+
+    .grid-destaques .image {
+      background: #e8e8e8;
+    }
+
+    .grid-destaques .info h3 {
+      font-family: "Barlow Condensed", sans-serif;
+    }
+
+    @media (max-width: 1200px) {
+      .grid-destaques {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 850px) {
+      .grid-destaques {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 16px;
+      }
+    }
+
+    @media (max-width: 550px) {
+      .grid-destaques {
+        gap: 14px;
+      }
+    }
+  </style>
+
+  <link rel="stylesheet" href="colecoes.css">
+<link rel="stylesheet" href="../cards-padrao/cards-padrao.css">
+</head>
+
+<body>
+
+  <!-- FAIXA SUPERIOR -->
+  <div class="barra-topo">
+    IMPULSE STORE — PERFORMANCE, ESTILO E MOVIMENTO
+  </div>
+
+  <!-- CABEÇALHO -->
+  <header class="cabecalho">
+    <div class="cabecalho-interno">
+
+      <a href="../home/home.html" class="logo">
+        <img
+          src="../imagens/logo.png.png"
+          alt="Impulse Store"
+        >
+      </a>
+
+      <nav class="navegacao" id="navegacao">
+        <a href="../home/home.html">Início</a>
+        <a href="#departamentos">Departamentos</a>
+        <a href="#categorias">Categorias</a>
+        <a href="#produtos">Produtos</a>
+      </nav>
+
+      <div class="acoes">
+
+        <a href="../login/login.html" aria-label="Minha conta">
+          <i data-lucide="user-round"></i>
+        </a>
+
+        <a
+          href="../favoritos/favoritos.html"
+          aria-label="Meus favoritos"
+          title="Favoritos">
+          <i data-lucide="heart"></i>
+        </a>
+
+        <a
+          href="../carrinho/carrinho.html"
+          class="carrinho-icone"
+          aria-label="Carrinho">
+          <i data-lucide="shopping-bag"></i>
+          <span id="contadorCarrinho">0</span>
+        </a>
+
+        <button
+          type="button"
+          id="botaoMenu"
+          class="botao-menu"
+          aria-label="Abrir menu"
+          aria-expanded="false">
+          <i data-lucide="menu"></i>
+        </button>
+
+      </div>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- BANNER PRINCIPAL -->
+    <section class="hero">
+
+      <div class="hero-texto">
+
+        <div class="marca-linha">
+          <span class="linha-laranja"></span>
+          COLEÇÃO NIKE / IMPULSE STORE
+        </div>
+
+        <h1>
+          JUST.<br>
+          <span>DO IT.</span>
+        </h1>
+
+        <p>
+          Performance, atitude e estilo em cada movimento.
+          Descubra a coleção Nike da Impulse Store.
+        </p>
+
+        <div class="hero-botoes">
+
+          <a href="#produtos" class="botao-principal">
+            EXPLORAR PRODUTOS
+            <i data-lucide="arrow-up-right"></i>
+          </a>
+
+          <a href="#departamentos" class="botao-secundario">
+            VER DEPARTAMENTOS
+          </a>
+
+        </div>
+
+        <div class="hero-rodape">
+          <span>SPORT / STYLE / CULTURE</span>
+          <span>01 — 04</span>
+        </div>
+
+      </div>
+
+      <div class="hero-foto">
+        <span class="hero-palavra">NIKE</span>
+      </div>
+
+    </section>
+
+    <!-- FAIXA DE MOVIMENTO -->
+    <div class="faixa-movimento">
+      <div>
+        <span>JUST DO IT</span>
+        <i data-lucide="asterisk"></i>
+        <span>OWN YOUR STYLE</span>
+        <i data-lucide="asterisk"></i>
+        <span>MOVE WITH CONFIDENCE</span>
+      </div>
+    </div>
+
+    <!-- DEPARTAMENTOS -->
+    <section class="secao container" id="departamentos">
+
+      <div class="cabecalho-secao">
+        <div>
+          <span class="sobretitulo">
+            ESCOLHA SEU UNIVERSO
+          </span>
+
+          <h2>
+            EXPLORE POR <em>DEPARTAMENTO.</em>
+          </h2>
+        </div>
+
+        <p>
+          Coleções para diferentes estilos,
+          idades e formas de se movimentar.
+        </p>
+      </div>
+
+      <div class="grid-departamentos">
+
+        <!-- FEMININO -->
+        <a href="feminino.html" class="departamento">
+
+          <div class="departamento-foto departamento-feminino"></div>
+
+          <div class="departamento-info">
+            <span>01 / COLEÇÃO</span>
+            <h3>FEMININO</h3>
+
+            <div class="departamento-link">
+              EXPLORAR
+              <i data-lucide="arrow-up-right"></i>
+            </div>
+          </div>
+
+        </a>
+
+        <!-- MASCULINO -->
+        <a href="masculino.html" class="departamento">
+
+          <div class="departamento-foto departamento-masculino"></div>
+
+          <div class="departamento-info">
+            <span>02 / COLEÇÃO</span>
+            <h3>MASCULINO</h3>
+
+            <div class="departamento-link">
+              EXPLORAR
+              <i data-lucide="arrow-up-right"></i>
+            </div>
+          </div>
+
+        </a>
+
+        <!-- INFANTIL -->
+        <a href="infantil.html" class="departamento">
+
+          <div class="departamento-foto departamento-infantil"></div>
+
+          <div class="departamento-info">
+            <span>03 / COLEÇÃO</span>
+            <h3>INFANTIL</h3>
+
+            <div class="departamento-link">
+              EXPLORAR
+              <i data-lucide="arrow-up-right"></i>
+            </div>
+          </div>
+
+        </a>
+
+      </div>
+    </section>
+
+    <!-- CATEGORIAS -->
+    <section class="secao secao-categorias" id="categorias">
+
+      <div class="container">
+
+        <div class="cabecalho-secao">
+          <div>
+            <span class="sobretitulo">
+              DO TREINO AO DIA A DIA
+            </span>
+
+            <h2>
+              ENCONTRE O QUE <em>MOVE VOCÊ.</em>
+            </h2>
+          </div>
+        </div>
+
+        <div class="grid-categorias">
+
+          <a
+            href="feminino.html"
+            class="categoria">
+
+            <div class="categoria-icone">
+              <i data-lucide="footprints"></i>
+            </div>
+
+            <span>01</span>
+            <h3>CALÇADOS</h3>
+            <p>Corrida, lifestyle e performance.</p>
+
+            <i data-lucide="arrow-up-right" class="seta"></i>
+          </a>
+
+          <a
+            href="masculino.html"
+            class="categoria">
+
+            <div class="categoria-icone">
+              <i data-lucide="shirt"></i>
+            </div>
+
+            <span>02</span>
+            <h3>ROUPAS</h3>
+            <p>Peças para todos os movimentos.</p>
+
+            <i data-lucide="arrow-up-right" class="seta"></i>
+          </a>
+
+          <a
+            href="infantil.html"
+            class="categoria">
+
+            <div class="categoria-icone">
+              <i data-lucide="backpack"></i>
+            </div>
+
+            <span>03</span>
+            <h3>ACESSÓRIOS</h3>
+            <p>Os detalhes que fazem a diferença.</p>
+
+            <i data-lucide="arrow-up-right" class="seta"></i>
+          </a>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- CAMPANHA -->
+    <section class="campanha">
+
+      <div class="campanha-foto"></div>
+
+      <div class="campanha-texto">
+
+        <span class="sobretitulo">
+          NIKE / IMPULSE EDIT
+        </span>
+
+        <h2>
+          NÃO EXISTEM<br>
+          <em>LIMITES.</em>
+        </h2>
+
+        <p>
+          Encontre seu estilo, supere seus desafios
+          e descubra novas formas de se movimentar.
+        </p>
+
+        <a href="#produtos" class="botao-principal">
+          CONHEÇA A COLEÇÃO
+          <i data-lucide="arrow-up-right"></i>
+        </a>
+
+      </div>
+    </section>
+
+    <!-- PRODUTOS EM DESTAQUE -->
+    <section
+      class="secao container secao-produtos"
+      id="produtos">
+
+      <div class="cabecalho-secao">
+        <div>
+          <span class="sobretitulo">
+            SELEÇÃO IMPULSE STORE
+          </span>
+
+          <h2>
+            DESCUBRA A <em>COLEÇÃO.</em>
+          </h2>
+        </div>
+
+        <p>
+          Explore os modelos Nike, escolha seu tamanho
+          e encontre seu próximo favorito.
+        </p>
+      </div>
+
+      <!-- PREENCHIDO PELO colecoes.js -->
+      <div class="grid-destaques" id="destaques"></div>
+
+      <div style="text-align:center; margin-top:40px;">
+        <a href="feminino.html" class="botao-principal">
+          EXPLORAR COLEÇÕES
+          <i data-lucide="arrow-up-right"></i>
+        </a>
+      </div>
+
+    </section>
+
+    <!-- ENCERRAMENTO -->
+    <section class="encerramento">
+
+      <span class="sobretitulo">
+        IMPULSE STORE / NIKE
+      </span>
+
+      <h2>
+        ENCONTRE SEU <em>PRÓXIMO PASSO.</em>
+      </h2>
+
+      <a href="#produtos" class="botao-principal">
+        VOLTAR À COLEÇÃO
+        <i data-lucide="arrow-up-right"></i>
+      </a>
+
+    </section>
+
+  </main>
+
+  <!-- RODAPÉ -->
+  <footer class="rodape">
+
+    <div class="container rodape-conteudo">
+
+      <div>
+        <h3>IMPULSE<span>STORE.</span></h3>
+        <p>Estilo e performance em movimento.</p>
+      </div>
+
+      <nav>
+        <a href="../home/home.html">Início</a>
+        <a href="#departamentos">Departamentos</a>
+        <a href="#produtos">Produtos</a>
+        <a href="../carrinho/carrinho.html">Carrinho</a>
+        <a href="../login/login.html">Minha conta</a>
+      </nav>
+
+      <div class="rodape-direita">
+        <span>PROJETO DEMONSTRATIVO</span>
+        <p>Loja independente. Não afiliada à Nike.</p>
+      </div>
+
+    </div>
+
+    <div class="container rodape-final">
+      © 2026 Impulse Store
+    </div>
+
+  </footer>
+
+  <script>
+    // Menu responsivo
+    document.addEventListener("DOMContentLoaded", () => {
+      const botao = document.getElementById("botaoMenu");
+      const nav = document.getElementById("navegacao");
+
+      if (botao && nav) {
+        botao.addEventListener("click", () => {
+          const aberto = botao.getAttribute("aria-expanded") === "true";
+
+          botao.setAttribute("aria-expanded", String(!aberto));
+          nav.classList.toggle("ativo", !aberto);
+        });
+      }
+
+      // Contador do carrinho
+      function atualizarContador() {
+        try {
+          const carrinho = JSON.parse(
+            localStorage.getItem("impulse_carrinho") || "[]"
+          );
+
+          const total = Array.isArray(carrinho)
+            ? carrinho.reduce(
+                (soma, item) =>
+                  soma + (Number(item.quantidade) || 0),
+                0
+              )
+            : 0;
+
+          document.getElementById("contadorCarrinho").textContent = total;
+        } catch {
+          document.getElementById("contadorCarrinho").textContent = "0";
+        }
+      }
+
+      atualizarContador();
+
+      window.addEventListener("pageshow", atualizarContador);
+      window.addEventListener("storage", atualizarContador);
+
+      if (window.lucide) {
+        window.lucide.createIcons();
+      }
+    });
+  </script>
+
+</body>
+</html>

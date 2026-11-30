@@ -1,0 +1,139 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Adidas Masculino | Impulse Store</title>
+
+  <link rel="stylesheet" href="colecoes.css">
+  <link rel="stylesheet" href="../cards-padrao/cards-padrao.css">
+ <link rel="stylesheet" href="adidas.css">
+<link rel="stylesheet" href="../cards-padrao/cards-padrao.css">
+
+  <script src="adidas.js" defer></script>
+  <script src="colecoes.js" defer></script>
+</head>
+
+<body data-departamento="Masculino">
+
+  <div class="promo">
+    IMPULSE STORE — MOVIMENTO É ESTILO
+  </div>
+
+  <header class="header">
+    <a href="../home/home.html" class="logo">
+      IMPULSE<span>STORE.</span>
+    </a>
+
+    <button type="button" class="menu-toggle" id="menuToggle"
+      aria-label="Abrir menu" aria-controls="menuNavegacao"
+      aria-expanded="false">☰</button>
+
+    <nav class="nav" id="menuNavegacao">
+      <a href="adidas.html">ADIDAS</a>
+      <a href="feminino.html">FEMININO</a>
+      <a href="masculino.html" class="active"
+        aria-current="page">MASCULINO</a>
+      <a href="infantil.html">INFANTIL</a>
+    </nav>
+
+    <div class="header-actions">
+      <a href="../favoritos/favoritos.html"
+        class="favorites-link" aria-label="Ver meus favoritos">
+        ♡ FAVORITOS
+      </a>
+
+      <a href="../carrinho/carrinho.html" class="cart">
+        CARRINHO <span id="cartCount">0</span>
+      </a>
+    </div>
+  </header>
+
+  <section class="hero">
+    <span class="eyebrow">ADIDAS / COLEÇÃO 02</span>
+    <h1>MASCULINO<span>.</span></h1>
+
+    <p>
+      Tênis e roupas para esporte, treino e estilo urbano.
+      Descubra a seleção masculina Adidas da Impulse Store.
+    </p>
+
+    <a href="#produtos">EXPLORAR COLEÇÃO ↗</a>
+  </section>
+
+  <main class="container collection-main" id="produtos">
+    <div class="section-top">
+      <div>
+        <span class="eyebrow">ADIDAS MEN</span>
+        <h2>PRODUTOS MASCULINOS</h2>
+      </div>
+      <p id="count" aria-live="polite">0 produtos</p>
+    </div>
+
+    <div class="toolbar">
+      <div class="field">
+        <label for="search">BUSCAR</label>
+        <input id="search" type="search"
+          placeholder="Nome do produto..." autocomplete="off">
+      </div>
+
+      <div class="field">
+        <label for="category">CATEGORIA</label>
+        <select id="category">
+          <option value="Todos">Todas</option>
+          <option value="Roupas">Roupas</option>
+          <option value="Calçados">Calçados</option>
+          <option value="Acessórios">Acessórios</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="maxPrice">PREÇO MÁXIMO</label>
+        <select id="maxPrice">
+          <option value="">Todos</option>
+          <option value="200">Até R$ 200</option>
+          <option value="400">Até R$ 400</option>
+          <option value="700">Até R$ 700</option>
+          <option value="1200">Até R$ 1.200</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="sort">ORDENAR</label>
+        <select id="sort">
+          <option value="padrao">Destaques</option>
+          <option value="menor">Menor preço</option>
+          <option value="maior">Maior preço</option>
+          <option value="nome">Nome A–Z</option>
+        </select>
+      </div>
+
+      <button class="reset" id="reset" type="button">
+        LIMPAR
+      </button>
+    </div>
+
+    <div class="grid" id="grid"></div>
+
+    <p class="empty" id="empty" hidden>
+      Nenhum produto encontrado. Tente alterar os filtros.
+    </p>
+  </main>
+
+  <footer class="footer">
+    <a href="adidas.html">← VOLTAR PARA ADIDAS</a>
+    <p>© 2026 Impulse Store — Projeto demonstrativo.</p>
+  </footer>
+
+  <script>
+    const menuToggle = document.getElementById("menuToggle");
+    const menuNavegacao = document.getElementById("menuNavegacao");
+
+    menuToggle.addEventListener("click", () => {
+      const aberto = menuNavegacao.classList.toggle("aberto");
+      menuToggle.setAttribute("aria-expanded", String(aberto));
+    });
+  </script>
+</body>
+</html>
