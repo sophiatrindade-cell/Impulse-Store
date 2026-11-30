@@ -1,0 +1,616 @@
+
+/* ==========================================
+   IMPULSE STORE
+   CHECKOUT / FINALIZAR PAGAMENTO
+========================================== */
+
+:root {
+  --laranja: #ff5a00;
+  --preto: #080808;
+  --painel: #171717;
+  --borda: #333333;
+  --branco: #ffffff;
+  --cinza: #aaaaaa;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--preto);
+  color: var(--branco);
+  font-family: "Inter", Arial, sans-serif;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+h1,
+h2,
+.logo,
+.etiqueta {
+  font-family: "Barlow Condensed", Impact, sans-serif;
+}
+
+em {
+  color: var(--laranja);
+  font-style: normal;
+}
+
+/* ==========================================
+   FAIXA SUPERIOR
+========================================== */
+
+.topo-aviso {
+  padding: 10px;
+  background: var(--laranja);
+  color: #111;
+  text-align: center;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+/* ==========================================
+   CABEÇALHO
+========================================== */
+
+.cabecalho {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 23px 7%;
+  border-bottom: 1px solid var(--borda);
+}
+
+.logo {
+  font-size: 31px;
+  font-weight: 900;
+  white-space: nowrap;
+}
+
+.logo span {
+  color: var(--laranja);
+}
+
+.cabecalho nav {
+  display: flex;
+  align-items: center;
+  gap: 25px;
+  flex-wrap: wrap;
+}
+
+.cabecalho nav a {
+  font-size: 12px;
+  font-weight: 800;
+  transition: color .2s;
+}
+
+.cabecalho nav a:hover,
+.voltar:hover {
+  color: var(--laranja);
+}
+
+/* ==========================================
+   CONTEÚDO PRINCIPAL
+========================================== */
+
+.container {
+  max-width: 1300px;
+  margin: auto;
+  padding: 55px 6% 100px;
+}
+
+.voltar {
+  display: inline-block;
+  margin-bottom: 45px;
+  font-size: 12px;
+  font-weight: 800;
+  transition: color .2s;
+}
+
+.etiqueta {
+  display: block;
+  color: var(--laranja);
+  font-size: 15px;
+  letter-spacing: 2px;
+}
+
+h1 {
+  font-size: clamp(55px, 8vw, 100px);
+  line-height: .9;
+  margin: 12px 0;
+}
+
+.subtitulo {
+  color: var(--cinza);
+  margin-bottom: 35px;
+  line-height: 1.7;
+}
+
+/* ==========================================
+   ETAPAS DO CHECKOUT
+========================================== */
+
+.checkout-etapas {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  padding: 20px 0;
+  margin-bottom: 30px;
+  border-top: 1px solid var(--borda);
+  border-bottom: 1px solid var(--borda);
+}
+
+.checkout-etapas span {
+  color: #777;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  white-space: nowrap;
+}
+
+.checkout-etapas .etapa-ativa {
+  color: var(--laranja);
+}
+
+/* ==========================================
+   LAYOUT DO CHECKOUT
+========================================== */
+
+.checkout {
+  display: grid;
+  grid-template-columns:
+    minmax(0, 1.6fr)
+    minmax(290px, 1fr);
+  gap: 24px;
+  align-items: start;
+}
+
+.painel {
+  min-width: 0;
+  background: var(--painel);
+  border: 1px solid var(--borda);
+  padding: 32px;
+}
+
+h2 {
+  font-size: 29px;
+  margin: 0 0 25px;
+  line-height: 1.1;
+}
+
+/* ==========================================
+   CAMPOS DE ENTREGA
+========================================== */
+
+.campos {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+}
+
+.campos label {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  min-width: 0;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.campos input {
+  width: 100%;
+  min-width: 0;
+  background: #0d0d0d;
+  border: 1px solid #444;
+  color: white;
+  padding: 14px;
+  outline: none;
+  border-radius: 3px;
+  transition: border-color .2s;
+}
+
+.campos input:focus {
+  border-color: var(--laranja);
+}
+
+.campos input::placeholder {
+  color: #777;
+}
+
+.campos input:invalid:not(:placeholder-shown):not(:focus) {
+  border-color: #a74736;
+}
+
+/* ==========================================
+   ENTREGA E PAGAMENTO
+========================================== */
+
+.titulo-pagamento {
+  margin-top: 40px;
+}
+
+.opcoes {
+  display: grid;
+  gap: 12px;
+}
+
+.opcao {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 18px;
+  border: 1px solid #444;
+  cursor: pointer;
+  transition: border-color .2s, background .2s;
+}
+
+.opcao:hover {
+  border-color: #777;
+  background: #202020;
+}
+
+.opcao:has(input:checked) {
+  border-color: var(--laranja);
+  background: rgba(255, 90, 0, .06);
+}
+
+.opcao input {
+  flex-shrink: 0;
+  accent-color: var(--laranja);
+}
+
+.opcao span {
+  display: grid;
+  flex: 1;
+  gap: 6px;
+  min-width: 0;
+}
+
+.opcao strong {
+  font-size: 13px;
+}
+
+.opcao small {
+  color: var(--cinza);
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+/* ==========================================
+   AVISOS
+========================================== */
+
+.aviso {
+  color: #999;
+  font-size: 12px;
+  line-height: 1.7;
+  margin: 22px 0;
+}
+
+/* ==========================================
+   BOTÃO CONFIRMAR PEDIDO
+========================================== */
+
+.botao {
+  width: 100%;
+  padding: 18px;
+  background: var(--laranja);
+  color: #111;
+  border: 1px solid var(--laranja);
+  font-size: 13px;
+  font-weight: 900;
+  letter-spacing: 1px;
+  transition: background .2s;
+}
+
+.botao:hover {
+  background: #ff792f;
+}
+
+.botao:disabled {
+  opacity: .5;
+  cursor: not-allowed;
+}
+
+#mensagem {
+  min-height: 20px;
+  color: #ffb38a;
+  font-size: 13px;
+  line-height: 1.6;
+  margin-top: 15px;
+}
+
+/* ==========================================
+   RESUMO DO PEDIDO
+========================================== */
+
+.resumo {
+  position: sticky;
+  top: 20px;
+}
+
+.resumo h2 {
+  margin-bottom: 20px;
+}
+
+#itensPedido {
+  margin-bottom: 25px;
+}
+
+.item {
+  display: flex;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 15px 0;
+  border-bottom: 1px solid #333;
+  font-size: 13px;
+}
+
+.item strong {
+  font-size: 13px;
+}
+
+.item small {
+  display: block;
+  color: #aaa;
+  margin-top: 5px;
+  line-height: 1.5;
+}
+
+/* ==========================================
+   CUPOM DE DESCONTO
+========================================== */
+
+.cupom-area {
+  margin: 25px 0;
+  padding: 22px 0;
+  border-top: 1px solid #333;
+  border-bottom: 1px solid #333;
+}
+
+.cupom-area > label {
+  display: block;
+  margin-bottom: 12px;
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: 1px;
+}
+
+.cupom-controles {
+  display: flex;
+  gap: 8px;
+}
+
+.cupom-controles input {
+  width: 100%;
+  min-width: 0;
+  padding: 12px;
+  background: #0d0d0d;
+  color: white;
+  border: 1px solid #444;
+  outline: none;
+  text-transform: uppercase;
+}
+
+.cupom-controles input:focus {
+  border-color: var(--laranja);
+}
+
+.cupom-controles button {
+  padding: 12px 15px;
+  background: var(--laranja);
+  color: #111;
+  border: 0;
+  font-size: 11px;
+  font-weight: 900;
+  white-space: nowrap;
+  transition: background .2s;
+}
+
+.cupom-controles button:hover {
+  background: #ff792f;
+}
+
+#mensagemCupom {
+  min-height: 18px;
+  margin: 10px 0 0;
+  color: #ffb38a;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+/* ==========================================
+   TOTAIS
+========================================== */
+
+.linha {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 16px 0;
+  font-size: 13px;
+}
+
+.linha span {
+  color: #bbb;
+}
+
+.linha strong {
+  text-align: right;
+}
+
+.total {
+  margin-top: 5px;
+  border-top: 1px solid #555;
+  font-size: 18px;
+  font-weight: 900;
+}
+
+.total span {
+  color: white;
+}
+
+.total strong {
+  color: var(--laranja);
+  font-size: 24px;
+}
+
+/* ==========================================
+   CARRINHO VAZIO
+========================================== */
+
+.vazio {
+  color: #aaa;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.vazio a {
+  display: inline-block;
+  margin-top: 12px;
+  color: var(--laranja);
+  font-weight: 800;
+}
+
+/* ==========================================
+   RODAPÉ
+========================================== */
+
+footer {
+  border-top: 1px solid #333;
+  padding: 30px;
+  text-align: center;
+  color: #888;
+  font-size: 11px;
+  letter-spacing: .5px;
+}
+
+/* ==========================================
+   ACESSIBILIDADE
+========================================== */
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible {
+  outline: 2px solid var(--laranja);
+  outline-offset: 3px;
+}
+
+/* ==========================================
+   RESPONSIVIDADE
+========================================== */
+
+@media (max-width: 1000px) {
+  .checkout {
+    grid-template-columns:
+      minmax(0, 1.4fr)
+      minmax(270px, 1fr);
+  }
+
+  .painel {
+    padding: 25px;
+  }
+}
+
+@media (max-width: 850px) {
+  .checkout {
+    grid-template-columns: 1fr;
+  }
+
+  .cabecalho {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .cabecalho nav {
+    justify-content: center;
+  }
+
+  .resumo {
+    position: static;
+  }
+}
+
+@media (max-width: 600px) {
+  .container {
+    padding: 40px 5% 70px;
+  }
+
+  .voltar {
+    margin-bottom: 30px;
+  }
+
+  .checkout-etapas {
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    gap: 12px 20px;
+  }
+
+  .checkout-etapas span {
+    font-size: 10px;
+  }
+
+  .campos {
+    grid-template-columns: 1fr;
+  }
+
+  .painel {
+    padding: 20px;
+  }
+
+  .cabecalho {
+    padding: 20px 5%;
+  }
+
+  .cabecalho nav {
+    gap: 15px;
+  }
+
+  .cabecalho nav a {
+    font-size: 11px;
+  }
+
+  h2 {
+    font-size: 27px;
+  }
+
+  .opcao {
+    padding: 14px;
+    gap: 10px;
+  }
+
+  .cupom-controles {
+    flex-direction: column;
+  }
+
+  .cupom-controles button {
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+}

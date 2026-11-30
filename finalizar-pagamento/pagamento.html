@@ -1,0 +1,406 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Finalizar Pagamento | Impulse Store</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800;900&family=Inter:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  >
+
+  <link rel="stylesheet" href="pagamento.css">
+  <script src="pagamento.js" defer></script>
+</head>
+
+<body>
+
+  <!-- FAIXA SUPERIOR -->
+  <div class="topo-aviso">
+    IMPULSE STORE — SEU ESTILO EM MOVIMENTO
+  </div>
+
+  <!-- CABEÇALHO -->
+  <header class="cabecalho">
+
+    <a class="logo" href="../home/home.html">
+      IMPULSE<span>STORE.</span>
+    </a>
+
+    <nav aria-label="Navegação principal">
+      <a href="../home/home.html">INÍCIO</a>
+
+      <a href="../produtos-catalogo/produtos.html">
+        PRODUTOS & CATÁLOGO
+      </a>
+
+      <a href="../favoritos/favoritos.html">
+        FAVORITOS
+      </a>
+
+      <a href="../carrinho/carrinho.html">
+        CARRINHO
+      </a>
+    </nav>
+
+  </header>
+
+  <main class="container">
+
+    <!-- VOLTAR -->
+    <a class="voltar" href="../carrinho/carrinho.html">
+      ← VOLTAR AO CARRINHO
+    </a>
+
+    <span class="etiqueta">
+      CHECKOUT / IMPULSE STORE
+    </span>
+
+    <h1>
+      FINALIZAR <em>PAGAMENTO.</em>
+    </h1>
+
+    <p class="subtitulo">
+      Confira seus produtos, escolha a entrega e confirme seu pedido.
+    </p>
+
+    <!-- ETAPAS DO CHECKOUT -->
+    <div class="checkout-etapas">
+      <span>01. CARRINHO</span>
+      <span class="etapa-ativa">02. ENTREGA</span>
+      <span>03. PAGAMENTO</span>
+      <span>04. CONFIRMAÇÃO</span>
+    </div>
+
+    <div class="checkout">
+
+      <!-- FORMULÁRIO -->
+      <form id="formPagamento" class="painel">
+
+        <!-- DADOS DE ENTREGA -->
+        <h2>01. DADOS DE ENTREGA</h2>
+
+        <div class="campos">
+
+          <label for="nome">
+            Nome completo
+            <input
+              id="nome"
+              name="nome"
+              type="text"
+              autocomplete="name"
+              maxlength="100"
+              required
+            >
+          </label>
+
+          <label for="email">
+            E-mail
+            <input
+              id="email"
+              name="email"
+              type="email"
+              autocomplete="email"
+              maxlength="120"
+              required
+            >
+          </label>
+
+          <label for="cep">
+            CEP
+            <input
+              id="cep"
+              name="cep"
+              type="text"
+              inputmode="numeric"
+              autocomplete="postal-code"
+              maxlength="9"
+              placeholder="00000-000"
+              required
+            >
+          </label>
+
+          <label for="endereco">
+            Endereço
+            <input
+              id="endereco"
+              name="endereco"
+              type="text"
+              autocomplete="address-line1"
+              maxlength="150"
+              required
+            >
+          </label>
+
+          <label for="numero">
+            Número
+            <input
+              id="numero"
+              name="numero"
+              type="text"
+              maxlength="15"
+              required
+            >
+          </label>
+
+          <label for="complemento">
+            Complemento
+            <input
+              id="complemento"
+              name="complemento"
+              type="text"
+              autocomplete="address-line2"
+              maxlength="100"
+              placeholder="Apartamento, bloco... (opcional)"
+            >
+          </label>
+
+          <label for="bairro">
+            Bairro
+            <input
+              id="bairro"
+              name="bairro"
+              type="text"
+              maxlength="100"
+              required
+            >
+          </label>
+
+          <label for="cidade">
+            Cidade
+            <input
+              id="cidade"
+              name="cidade"
+              type="text"
+              autocomplete="address-level2"
+              maxlength="100"
+              required
+            >
+          </label>
+
+          <label for="estado">
+            Estado (UF)
+            <input
+              id="estado"
+              name="estado"
+              type="text"
+              autocomplete="address-level1"
+              maxlength="2"
+              placeholder="SP"
+              required
+            >
+          </label>
+
+        </div>
+
+        <p class="aviso">
+          Preencha os dados de entrega para continuar.
+          Esta é uma compra demonstrativa.
+        </p>
+
+        <!-- ENTREGA -->
+        <h2 class="titulo-pagamento">
+          02. OPÇÕES DE ENTREGA
+        </h2>
+
+        <div class="opcoes">
+
+          <label class="opcao">
+            <input
+              type="radio"
+              name="frete"
+              value="economico"
+              checked
+            >
+
+            <span>
+              <strong>ENTREGA ECONÔMICA</strong>
+              <small>
+                Prazo ilustrativo de 7 a 12 dias úteis
+              </small>
+            </span>
+
+            <strong>GRÁTIS</strong>
+          </label>
+
+          <label class="opcao">
+            <input
+              type="radio"
+              name="frete"
+              value="expresso"
+            >
+
+            <span>
+              <strong>ENTREGA EXPRESSA</strong>
+              <small>
+                Prazo ilustrativo de 2 a 4 dias úteis
+              </small>
+            </span>
+
+            <strong>R$ 19,90</strong>
+          </label>
+
+        </div>
+
+        <!-- PAGAMENTO -->
+        <h2 class="titulo-pagamento">
+          03. FORMA DE PAGAMENTO
+        </h2>
+
+        <div class="opcoes">
+
+          <label class="opcao">
+            <input
+              type="radio"
+              name="pagamento"
+              value="Pix"
+              checked
+            >
+
+            <span>
+              <strong>PIX</strong>
+              <small>
+                Pagamento demonstrativo, sem transferência real
+              </small>
+            </span>
+          </label>
+
+          <label class="opcao">
+            <input
+              type="radio"
+              name="pagamento"
+              value="Cartão de crédito"
+            >
+
+            <span>
+              <strong>CARTÃO DE CRÉDITO</strong>
+              <small>
+                Simulação sem solicitar dados bancários
+              </small>
+            </span>
+          </label>
+
+          <label class="opcao">
+            <input
+              type="radio"
+              name="pagamento"
+              value="Boleto"
+            >
+
+            <span>
+              <strong>BOLETO BANCÁRIO</strong>
+              <small>
+                Simulação sem gerar boleto real
+              </small>
+            </span>
+          </label>
+
+        </div>
+
+        <!-- AVISO DE SEGURANÇA -->
+        <p class="aviso">
+          PROJETO DEMONSTRATIVO: nenhuma cobrança será
+          realizada. Não informe dados reais de cartão,
+          senhas bancárias ou chaves Pix.
+        </p>
+
+        <!-- CONFIRMAÇÃO -->
+        <button
+          class="botao"
+          id="confirmarPedido"
+          type="submit"
+        >
+          CONFIRMAR PEDIDO ↗
+        </button>
+
+        <p
+          id="mensagem"
+          role="status"
+          aria-live="polite"
+        ></p>
+
+      </form>
+
+      <!-- RESUMO DO PEDIDO -->
+      <aside class="painel resumo">
+
+        <h2>RESUMO DO PEDIDO</h2>
+
+        <!-- PRODUTOS -->
+        <div id="itensPedido"></div>
+
+        <!-- CUPOM -->
+        <div class="cupom-area">
+
+          <label for="cupom">
+            CUPOM DE DESCONTO
+          </label>
+
+          <div class="cupom-controles">
+            <input
+              id="cupom"
+              type="text"
+              placeholder="Digite seu cupom"
+              autocomplete="off"
+            >
+
+            <button
+              id="aplicarCupom"
+              type="button"
+            >
+              APLICAR
+            </button>
+          </div>
+
+          <p
+            id="mensagemCupom"
+            aria-live="polite"
+          ></p>
+
+        </div>
+
+        <!-- VALORES -->
+        <div class="linha">
+          <span>Subtotal</span>
+          <strong id="subtotal">R$ 0,00</strong>
+        </div>
+
+        <div class="linha">
+          <span>Desconto</span>
+          <strong id="desconto">R$ 0,00</strong>
+        </div>
+
+        <div class="linha">
+          <span>Frete demonstrativo</span>
+          <strong id="valorFrete">GRÁTIS</strong>
+        </div>
+
+        <div class="linha total">
+          <span>TOTAL</span>
+          <strong id="total">R$ 0,00</strong>
+        </div>
+
+        <p class="aviso">
+          Os valores, prazos e pedidos são ilustrativos.
+          Nenhum pagamento real será processado.
+        </p>
+
+      </aside>
+
+    </div>
+
+  </main>
+
+  <!-- RODAPÉ -->
+  <footer>
+    © 2026 IMPULSE STORE — PROJETO DEMONSTRATIVO
+  </footer>
+
+</body>
+</html>
