@@ -1,0 +1,146 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Login | Impulse Store</title>
+
+    <link rel="stylesheet" href="login.css">
+    <script src="login.js" defer></script>
+</head>
+
+<body>
+
+    <!-- PÁGINA DE LOGIN -->
+    <main class="pagina-login">
+
+        <!-- ÁREA DA LOGO -->
+        <div class="area-logo">
+
+            <a href="../home/home.html" class="logo">
+
+                <img
+                    src="../imagens/logo.png.png"
+                    alt="Impulse Store">
+
+            </a>
+
+            <h1>SEU ESPORTE COMEÇA AQUI.</h1>
+
+            <p>
+                Entre na sua conta e continue sua experiência
+                na Impulse Store.
+            </p>
+
+        </div>
+
+
+        <!-- CARTÃO DE LOGIN -->
+        <section class="cartao-login">
+
+            <div class="titulo-login">
+
+                <h2>Entre na sua conta</h2>
+
+                <p>Preencha seus dados para continuar.</p>
+
+            </div>
+
+
+            <!-- FORMULÁRIO -->
+            <form id="form-login">
+
+                <!-- E-MAIL -->
+                <div class="grupo-campo">
+
+                    <label for="email">E-mail</label>
+
+                    <input
+                        type="email"
+                        id="email"
+                        name="email"
+                        placeholder="Digite seu e-mail"
+                        autocomplete="email"
+                        required>
+
+                </div>
+
+
+                <!-- SENHA -->
+                <div class="grupo-campo">
+
+                    <label for="senha">Senha</label>
+
+                    <div class="campo-senha">
+
+                        <input
+                            type="password"
+                            id="senha"
+                            name="senha"
+                            placeholder="Digite sua senha"
+                            autocomplete="current-password"
+                            required>
+
+                        <button
+                            type="button"
+                            id="mostrarSenha"
+                            class="mostrar-senha"
+                            aria-label="Mostrar senha">
+
+                            Mostrar
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+
+                <!-- ESQUECEU A SENHA -->
+                <a
+                    href="../esqueceu-senha/esqueceu-senha.html"
+                    class="link-esqueci">
+
+                    Esqueceu sua senha?
+
+                </a>
+
+
+                <!-- MENSAGEM -->
+                <p id="mensagem" role="status"></p>
+
+
+                <!-- BOTÃO ENTRAR -->
+                <button type="submit" class="botao-entrar">
+                    Entrar
+                </button>
+
+            </form>
+
+
+            <!-- CADASTRO -->
+            <div class="cadastro">
+
+                <span>Ainda não tem uma conta?</span>
+
+                <a href="../cadastro/cadastro.html">
+                    Cadastre-se
+                </a>
+
+            </div>
+
+
+            <!-- VOLTAR PARA A HOME -->
+            <a href="../home/home.html" class="voltar-home">
+                Voltar para a loja
+            </a>
+
+        </section>
+
+    </main>
+
+</body>
+</html>
